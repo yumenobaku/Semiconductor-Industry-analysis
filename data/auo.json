@@ -1,0 +1,39 @@
+{
+  "status": [
+    { "item": "玻璃核心基板（GCS）", "detail": "與康寧合作，康寧提供半導體級玻璃，AUO 負責鑽孔、金屬化與 RDL 線路；交付加工完成的基板，封裝由客戶做。2026 年 11 月董事會通過 NT$57.28 億試產線（TGV + RDL，支援 510×515 mm）。預估 2 到 3 年技術成熟。", "sources": ["auo-pr", "bnext", "ctee-1102"] },
+    { "item": "玻璃通孔（TGV）", "detail": "「分階段推進」，可靠度尚待驗證，無公開規格。", "sources": ["auo-pr"] },
+    { "item": "Micro LED 光通訊（CPO、AOC）", "detail": "已送樣，面向資料中心約 10 公尺短距傳輸；光源 125°C 穩定、壽命超過 30,000 小時。富采提供光源、鼎元提供 Micro PD、達興材料提供介電材料。", "sources": ["auo-pr", "bnext"] },
+    { "item": "中介層與玻璃加工設備", "detail": "列為潛在方向，產品範圍與商業模式未定。", "sources": ["bnext"] },
+    { "item": "中科廠出售", "detail": "約 16.6 萬坪以 NT$388 億售予台積電，處分利益約 NT$185 億，可支應試產線。", "sources": ["ctee-1102", "tsmc-6k"] },
+    { "item": "子公司", "detail": "友達晶材已結束太陽能業務，營收全數來自半導體；宇沛永續的晶圓檢測方案在客戶端驗證。", "sources": ["bnext", "cnyes"] }
+  ],
+  "positioning": "董事長彭双浪表示不做封裝公司，要當封裝廠的關鍵夥伴而非取代；金屬化、RDL、TGV、中介層平台約 2 至 3 年成熟，先小量出貨。",
+  "vsInnolux": "群創走 FOPLP 封裝代工且已量產，主要是射頻、電源管理等成熟封裝，目標 2027 年擴大量產；AUO 走玻璃基板加工與光通訊平台，仍在客戶認證期。",
+  "entryPoints": [
+    { "id": "gcs", "name": "玻璃核心基板與 TGV", "fit": 87, "value": 88, "timing": "2028+", "priority": true,
+      "advantage": "30 年大尺寸玻璃加工、金屬化與 RDL；已與康寧結盟；試產線已通過預算", "barrier": "TGV 可靠度未驗證；客戶未具名；載板廠先占位", "competitors": "英特爾自製、欣興等載板廠、日本玻璃廠" },
+    { "id": "copos", "name": "CoPoS 面板級 RDL 加工", "fit": 80, "value": 74, "timing": "2028–29", "priority": true,
+      "advantage": "面板線天生是方形大板，黃光、濕製程、搬送經驗可移植；試產線規格與 CoPoS 傳聞尺寸一致", "barrier": "台積電傾向自建且供應鏈保密；半導體級潔淨度與線寬需升級", "competitors": "台積電自建、日月光、力成、群創" },
+    { "id": "cpo", "name": "Micro LED 光通訊 CPO", "fit": 42, "value": 82, "timing": "2028+", "priority": false,
+      "advantage": "Micro LED 巨量轉移與光學耦合；集團內富采、達興配合", "barrier": "台積電、博通的 CPO 2026–2027 已先行；技術路線未定", "competitors": "台積電 COUPE、博通、光通訊元件廠" },
+    { "id": "fab", "name": "舊世代線廠房活化", "fit": 88, "value": 33, "timing": "2027", "priority": false,
+      "advantage": "廠房、水電與無塵室現成，可縮短擴產約 3 年的建廠時間（中科廠已售出即為例證）", "barrier": "一次性收益，無持續技術區隔", "competitors": "群創（已出售台南廠房給台積電）" },
+    { "id": "equip", "name": "大板搬送、檢測、廠務服務", "fit": 69, "value": 18, "timing": "2027", "priority": false,
+      "advantage": "宇沛永續、經驗對大板自動化、AOI 有用", "barrier": "已有家登、萬潤、晶彩科等台廠占位", "competitors": "台灣設備廠" },
+    { "id": "display", "name": "顯示驅動與 Micro LED 顯示", "fit": 25, "value": 25, "timing": "—", "priority": false,
+      "advantage": "本業", "barrier": "AUO 是驅動 IC 的買家而非供應商，與台積電供應鏈關聯低", "competitors": "聯詠、奇景等 IC 設計廠" }
+  ],
+  "risks": [
+    "台積電傾向把 CoPoS 關鍵製程留在廠內，外部廠商只拿到設備與材料站點。",
+    "玻璃基板的主流規格與尺寸尚未定，英特爾、三星與日系玻璃廠各自推進。",
+    "CPO 領域台積電與博通已先行，Micro LED 光源路線未被主流採用。",
+    "面板廠的潔淨度、線寬與良率管理距半導體級仍有落差，需要額外資本支出。",
+    "市場傳聞驅動的股價預期高於實際進度。"
+  ],
+  "watchlist": [
+    { "text": "追蹤龍潭 CoPoS 試產線的設備定案結果與台廠站點比例（2026 年底至 2027 年）", "done": false },
+    { "text": "確認 CoPoS 面板尺寸與是否採用玻璃載板，這決定 AUO 哪一代線可用", "done": false },
+    { "text": "追蹤 AUO 法說會對 GCS 客戶、中試線與營收時程的說法", "done": false },
+    { "text": "比較群創、力成的面板級封裝產能與客戶，作為 AUO 的對照組", "done": false }
+  ]
+}

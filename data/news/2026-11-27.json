@@ -1,0 +1,41 @@
+{
+  "issue": 1,
+  "date": "2026-11-27",
+  "headline": "台積電美國擴產加速（12 月 4 日亞利桑那擴廠動土），而台積電以 NT$388 億買下友達中科廠、友達同步投入 NT$57.28 億建玻璃基板試產線，是 AUO 切入先進封裝最具體的一步。",
+  "items": [
+    { "date": "2026-11-26", "category": "台積電", "title": "美國總統將主持亞利桑那擴廠動土", "url": "https://www.taipeitimes.com/News/biz/archives/2026/11/26/2003868390",
+      "summary": "12 月 4 日舉行；台積電對美先進製程承諾累計 US$2,650 億，工地 1.2 萬至 1.5 萬人，完工後新增逾 1 萬個直接職缺。" },
+    { "date": "2026-11-25", "category": "台積電", "title": "11 月 6-K 申報", "url": "https://www.stockwatch.live/us/news/taiwan-semiconductor-manufacturing-co-tsmc-reports-shareholding-changes-and-nt388b-asset-acquisition-ece96b34-b7f9-4a60-8807-c38bfc5d6ad8",
+      "summary": "10 月取得廠房與設施 NT$388 億，金額與收購友達中科廠一致。" },
+    { "date": "2026-11-25", "category": "台積電", "title": "股價回落、10 月營收年增 59.7%", "url": "https://www.heygotrade.com/en/news/tsmc-tsm-stock-news-november-26-2026/",
+      "summary": "ADR 收 US$342.34（-1.96%）；10 月營收 NT$5,868.9 億，年增 59.7%；1–10 月 NT$4.49 兆，年增 43.3%；台灣被列入擬議產能過剩關稅名單（15%）。" },
+    { "date": "2026-11-23", "category": "台積電", "title": "ADR 單日大漲 14.1%", "url": "https://www.heygotrade.com/en/news/tsmc-tsm-stock-news-november-24-2026/",
+      "summary": "Nvidia 董事會恢復黃仁勳執行長職位，TSM 單日 +14.1% 至 US$363.60。" },
+    { "date": "2026-09-15", "category": "供應鏈", "title": "CoWoS 產能 2028 年底估 26 萬片", "url": "https://www.trendforce.com/news/2026/09/15/news-ases-spil-reportedly-nears-arizona-expansion-as-tsmc-amkor-step-up-u-s-advanced-packaging-push/",
+      "summary": "市場預估台積電 CoWoS 月產能由 2026 年底約 13 萬片增至 2028 年底 26 萬片；瑞穗預估 2027 年達每月 19 萬至 20 萬單位。" },
+    { "date": "2026-09-15", "category": "供應鏈", "title": "封測廠加碼美國", "url": "https://www.trendforce.com/news/2026/09/15/news-ases-spil-reportedly-nears-arizona-expansion-as-tsmc-amkor-step-up-u-s-advanced-packaging-push/",
+      "summary": "日月光 2026 年資本支出上調至 US$105 億，矽品評估亞利桑那測試廠；Amkor 亞利桑那二期投資由 US$70 億提高到 US$120 億，2028 年投產。" },
+    { "date": "2026-11-02", "category": "供應鏈", "title": "CoPoS 是 CoWoS 之後的方形面板路線", "url": "https://www.ctee.com.tw/news/20261102700058-439901",
+      "summary": "魏哲家表示 CoWoS 仍是客戶首選，已量產 5 倍光罩尺寸封裝。" },
+    { "date": "2026-11-02", "category": "AUO", "title": "中科廠售予台積電", "url": "https://www.ctee.com.tw/news/20261102700058-439901",
+      "summary": "約 16.6 萬坪、NT$388 億，友達估處分利益約 NT$185 億；加上 2024 年群創南科廠 NT$171.4 億，台積電兩筆面板廠收購合計 NT$559.4 億，製程規劃尚未公布。" },
+    { "date": "2026-11-02", "category": "AUO", "title": "玻璃基板試產線 NT$57.28 億", "url": "https://www.ctee.com.tw/news/20261102700058-439901",
+      "summary": "董事會通過資本支出，含 TGV（玻璃通孔）與 RDL（重布線層），支援 510×515 mm 玻璃。" },
+    { "date": "2026-10-18", "category": "AUO", "title": "彭双浪：當封裝廠的夥伴而非取代", "url": "https://news.cnyes.com/news/id/6632784",
+      "summary": "金屬化、RDL、TGV、中介層平台約 2 至 3 年成熟，先小量出貨；旗下精材營收已全數來自半導體。" }
+  ],
+  "unverified": [
+    "台積電 A14 製程已開放客戶設計、並成立 US$5 億創投公司（首度可投資自家供應商），原文網站無法開啟，下期再查證。"
+  ],
+  "implications": [
+    { "title": "玻璃基板是最可能的切入環節", "body": "CoPoS 採 510×515 mm 方形面板，與友達試產線規格一致，面板廠的大尺寸玻璃製程經驗直接可用。" },
+    { "title": "出售廠房換取現金與關係", "body": "NT$185 億處分利益可支應試產線，且成為台積電供應商後，台積電新設創投（若證實）可投資供應商，值得追蹤。" },
+    { "title": "時程風險", "body": "友達自估 2 至 3 年才成熟，群創目標 2027 年量產，兩家面板廠會在同一客群競爭，驗證與良率是關鍵。" }
+  ],
+  "next": [
+    "12 月 4 日亞利桑那動土後的產能與製程細節",
+    "台積電 A14 與創投公司的原始公告",
+    "台積電 11 月營收（約 12 月 10 日公布）",
+    "友達玻璃基板試產線的客戶驗證進度"
+  ]
+}

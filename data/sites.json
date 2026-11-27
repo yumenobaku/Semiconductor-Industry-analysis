@@ -1,0 +1,155 @@
+[
+  {
+    "id": "tw-f20", "name": "寶山 Fab 20", "company": "台積電", "country": "台灣", "region": "台灣", "type": "晶圓廠",
+    "lat": 24.775, "lng": 121.020,
+    "nodes": ["2 奈米", "A16"], "category": "先進製程",
+    "status": "量產", "start": "2025Q4",
+    "capacity": "2 奈米合計（含 F22）2026 年底約 9 萬至 14 萬片/月，各家估計不一",
+    "notes": "2 奈米主力；A16 預計 2026H2。",
+    "sources": ["ltn-2nm", "technews-2nm", "digitimes-2nm"]
+  },
+  {
+    "id": "tw-f22", "name": "高雄 Fab 22", "company": "台積電", "country": "台灣", "region": "台灣", "type": "晶圓廠",
+    "lat": 22.727, "lng": 120.297,
+    "nodes": ["2 奈米"], "category": "先進製程",
+    "status": "量產", "start": "2025Q4",
+    "capacity": "與寶山 F20 合計 2 奈米產能",
+    "notes": "與寶山同步擴產 2 奈米。",
+    "sources": ["digitimes-2nm"]
+  },
+  {
+    "id": "tw-f18", "name": "台南 Fab 18", "company": "台積電", "country": "台灣", "region": "台灣", "type": "晶圓廠",
+    "lat": 23.113, "lng": 120.272,
+    "nodes": ["5 奈米", "3 奈米"], "category": "先進製程",
+    "status": "量產", "start": "",
+    "capacity": "3 奈米約 16 萬至 21 萬片/月",
+    "notes": "部分 4 奈米產能轉為 3 奈米。",
+    "sources": ["technews-2nm"]
+  },
+  {
+    "id": "tw-f15", "name": "台中 Fab 15", "company": "台積電", "country": "台灣", "region": "台灣", "type": "晶圓廠",
+    "lat": 24.212, "lng": 120.617,
+    "nodes": ["7 奈米", "16 奈米", "28 奈米"], "category": "成熟／特殊製程",
+    "status": "量產", "start": "",
+    "capacity": "",
+    "notes": "7 至 28 奈米。",
+    "sources": ["blackridge"]
+  },
+  {
+    "id": "tw-f25", "name": "台中 Fab 25", "company": "台積電", "country": "台灣", "region": "台灣", "type": "晶圓廠",
+    "lat": 24.198, "lng": 120.598,
+    "nodes": ["A14"], "category": "先進製程",
+    "status": "興建中", "start": "2028H2",
+    "capacity": "規劃 4 座廠",
+    "notes": "A14 製程，2028 下半年量產。",
+    "sources": ["blackridge"]
+  },
+  {
+    "id": "tw-ap6", "name": "竹南 AP6", "company": "台積電", "country": "台灣", "region": "台灣", "type": "先進封裝",
+    "lat": 24.686, "lng": 120.880,
+    "nodes": ["CoWoS", "SoIC"], "category": "先進封裝",
+    "status": "量產", "start": "",
+    "capacity": "CoWoS 全台合計 2026 年底 11.5 萬至 14 萬片/月",
+    "notes": "既有先進封裝基地。",
+    "sources": ["vlsi-cowos"]
+  },
+  {
+    "id": "tw-ap8", "name": "台南 AP8", "company": "台積電", "country": "台灣", "region": "台灣", "type": "先進封裝",
+    "lat": 23.098, "lng": 120.285,
+    "nodes": ["CoWoS"], "category": "先進封裝",
+    "status": "量產", "start": "",
+    "capacity": "",
+    "notes": "2024 年以 NT$171.4 億購入群創南科廠房改建。",
+    "sources": ["vlsi-cowos", "ctee-1102"]
+  },
+  {
+    "id": "tw-ap7", "name": "嘉義 AP7", "company": "台積電", "country": "台灣", "region": "台灣", "type": "先進封裝",
+    "lat": 23.468, "lng": 120.300,
+    "nodes": ["CoWoS", "SoIC"], "category": "先進封裝",
+    "status": "興建中", "start": "",
+    "capacity": "",
+    "notes": "CoWoS 擴產主力之一。台積電計畫在台建 13 座先進封測廠。",
+    "sources": ["vlsi-cowos"]
+  },
+  {
+    "id": "tw-longtan", "name": "龍潭 CoPoS 試產線", "company": "台積電", "country": "台灣", "region": "台灣", "type": "先進封裝",
+    "lat": 24.865, "lng": 121.213,
+    "nodes": ["CoPoS"], "category": "先進封裝",
+    "status": "試產", "start": "2028–2029（市場預期量產）",
+    "capacity": "試產線；2026 年 2 月主要設備裝機，6 月全線建置",
+    "notes": "「雙線並行」：一條由歐美設備大廠主導，一條導入台灣設備。面板尺寸傳為 510×515 mm。AUO 最關鍵的觀察點。",
+    "sources": ["ctee-copos", "dqindia", "atlaspcb"]
+  },
+  {
+    "id": "tw-auo-taichung", "name": "友達中科廠（已售予台積電）", "company": "友達 → 台積電", "country": "台灣", "region": "台灣", "type": "AUO 相關",
+    "lat": 24.225, "lng": 120.605,
+    "nodes": ["5 代線", "7.5 代線"], "category": "AUO 相關",
+    "status": "交易完成", "start": "2026-10",
+    "capacity": "約 16.6 萬坪",
+    "notes": "台積電以 NT$388 億取得，友達估處分利益約 NT$185 億；台積電製程規劃尚未公布。",
+    "sources": ["ctee-1102", "tsmc-6k"]
+  },
+  {
+    "id": "tw-auo-glass", "name": "友達玻璃基板試產線", "company": "友達", "country": "台灣", "region": "台灣", "type": "AUO 相關",
+    "lat": 24.782, "lng": 121.005,
+    "nodes": ["TGV", "RDL", "玻璃核心基板"], "category": "AUO 相關",
+    "status": "規劃／建置", "start": "",
+    "capacity": "支援 510×515 mm 玻璃",
+    "notes": "董事會通過 NT$57.28 億資本支出。地點未公開，地圖位置以新竹總部示意。",
+    "sources": ["ctee-1102"]
+  },
+  {
+    "id": "us-az", "name": "亞利桑那 Fab 21", "company": "台積電", "country": "美國", "region": "美洲", "type": "晶圓廠",
+    "lat": 33.752, "lng": -112.130,
+    "nodes": ["4 奈米", "3 奈米", "2 奈米", "A16"], "category": "先進製程",
+    "status": "量產／擴建", "start": "P1：2024Q4",
+    "capacity": "P1：N4 量產；P2：N3，2027H2；P3：N2/A16 興建中",
+    "notes": "Q1 2026 獲利新台幣 188 億元。對美先進製程承諾累計 US$2,650 億；2026-12-04 擴廠動土。",
+    "sources": ["taipeitimes-kumamoto", "taipeitimes-az"]
+  },
+  {
+    "id": "us-ap1", "name": "亞利桑那 AP1 封裝廠", "company": "台積電", "country": "美國", "region": "美洲", "type": "先進封裝",
+    "lat": 33.73, "lng": -112.10,
+    "nodes": ["CoWoS"], "category": "先進封裝",
+    "status": "規劃", "start": "約 2028",
+    "capacity": "",
+    "notes": "台積電美國第一座先進封裝廠。Amkor 亞利桑那二期投資提高至 US$120 億，2028 年投產。",
+    "sources": ["vlsi-cowos", "trendforce-osat"]
+  },
+  {
+    "id": "jp-kumamoto", "name": "熊本 JASM", "company": "台積電（合資）", "country": "日本", "region": "亞洲（台灣以外）", "type": "晶圓廠",
+    "lat": 32.880, "lng": 130.820,
+    "nodes": ["12 奈米", "16 奈米", "28 奈米", "3 奈米"], "category": "成熟／特殊製程",
+    "status": "量產／擴建", "start": "F1：2024 年底",
+    "capacity": "F1：12 至 28 奈米；F2 興建中",
+    "notes": "Q1 2026 首度獲利 9.51 億元；F2 已由 6 奈米改為 3 奈米。",
+    "sources": ["taipeitimes-kumamoto"]
+  },
+  {
+    "id": "de-dresden", "name": "德勒斯登 ESMC", "company": "台積電（持股 70%）", "country": "德國", "region": "歐洲", "type": "晶圓廠",
+    "lat": 51.125, "lng": 13.710,
+    "nodes": ["16 奈米", "22 奈米", "28 奈米"], "category": "成熟／特殊製程",
+    "status": "興建中", "start": "2027",
+    "capacity": "",
+    "notes": "車用與工業應用；投資逾 100 億歐元。",
+    "sources": ["taipeitimes-kumamoto", "deluair"]
+  },
+  {
+    "id": "cn-nanjing", "name": "南京 Fab 16", "company": "台積電", "country": "中國", "region": "亞洲（台灣以外）", "type": "晶圓廠",
+    "lat": 32.110, "lng": 118.730,
+    "nodes": ["16 奈米", "28 奈米"], "category": "成熟／特殊製程",
+    "status": "量產", "start": "",
+    "capacity": "約 2 萬片/月",
+    "notes": "",
+    "sources": ["blackridge"]
+  },
+  {
+    "id": "cn-shanghai", "name": "上海 Fab 10", "company": "台積電", "country": "中國", "region": "亞洲（台灣以外）", "type": "晶圓廠",
+    "lat": 31.030, "lng": 121.230,
+    "nodes": ["8 吋成熟製程"], "category": "成熟／特殊製程",
+    "status": "量產", "start": "",
+    "capacity": "約 5 萬片/月（8 吋）",
+    "notes": "",
+    "sources": ["blackridge"]
+  }
+]

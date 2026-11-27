@@ -1,0 +1,431 @@
+/* 半導體情報站：所有內容都從 data/*.json 讀取，改資料不必改程式。 */
+(() => {
+  'use strict';
+
+  const TYPE_COLOR = { '晶圓廠': 'var(--s1)', '先進封裝': 'var(--s3)', 'AUO 相關': 'var(--s2)' };
+  const TYPE_ORDER = ['晶圓廠', '先進封裝', 'AUO 相關'];
+  const REL_ORDER = { '直接競爭': 0, '高': 1, '中': 2, '低': 3 };
+  const NEWS_CATS = ['台積電', '供應鏈', 'AUO'];
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 無痕模式等情況忽略 */ } },
+  };
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  async function getJSON(path) {
+    const r = await fetch(path, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`${path}: ${r.status}`);
+    return r.json();
+  }
+
+  /* ---------- Tooltip ---------- */
+  const tip = $('#tooltip');
+  function showTip(html, ev) {
+    tip.innerHTML = html; tip.classList.add('show');
+    const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  const hideTip = () => tip.classList.remove('show');
+
+  /* ---------- Theme ---------- */
+  function initTheme() {
+    const saved = store.get('theme', null);
+    if (saved) document.documentElement.dataset.theme = saved;
+    $('#theme-btn').addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme
+        ? document.documentElement.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = dark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      store.set('theme', next);
+      window.dispatchEvent(new Event('themechange'));
+    });
+  }
+
+  /* ---------- Router ---------- */
+  const views = ['overview', 'map', 'packaging', 'supply', 'auo', 'news', 'sources'];
+  const onShow = {};
+  function route() {
+    const [v, arg] = (location.hash.slice(1) || 'overview').split('/');
+    const view = views.includes(v) ? v : 'overview';
+    $$('section.view').forEach((s) => s.classList.toggle('active', s.id === 'view-' + view));
+    $$('nav.tabs a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + view));
+    onShow[view]?.(arg);
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- Overview ---------- */
+  function renderOverview(meta) {
+    document.title = meta.title;
+    $('#site-title').textContent = meta.title;
+    $('#site-subtitle').textContent = meta.subtitle;
+    $('#summary').textContent = meta.summary;
+    $('#updated').textContent = '更新：' + meta.updated;
+    $('#kpis').innerHTML = meta.kpis.map((k) => `
+      <div class="card kpi"><div class="label">${esc(k.label)}</div><div class="value">${esc(k.value)}</div><div class="note">${esc(k.note)}</div></div>`).join('');
+    $('#highlights').innerHTML = meta.highlights.map((h) => `<li><b>${esc(h.title)}</b>${esc(h.body)}</li>`).join('');
+    $('#disclaimer').textContent = meta.disclaimer;
+    $('#footer-text').textContent = `${meta.disclaimer} 最後更新 ${meta.updated}。`;
+  }
+
+  /* ---------- Map ---------- */
+  function initMap(sites, sources) {
+    const state = { types: new Set(TYPE_ORDER), region: '', status: '', q: '', sel: null };
+    const regions = [...new Set(sites.map((s) => s.region))];
+    const statuses = [...new Set(sites.map((s) => s.status))];
+    $('#region-select').insertAdjacentHTML('beforeend', regions.map((r) => `<option>${esc(r)}</option>`).join(''));
+    $('#status-select').insertAdjacentHTML('beforeend', statuses.map((r) => `<option>${esc(r)}</option>`).join(''));
+    $('#type-chips').innerHTML = TYPE_ORDER.map((t) =>
+      `<button class="chip" aria-pressed="true" data-type="${esc(t)}"><i class="sw" style="background:${TYPE_COLOR[t]}"></i>${esc(t)}</button>`).join(' ');
+
+    let map = null, tiles = null;
+    const markers = {};
+
+    const tileUrl = () => {
+      const dark = document.documentElement.dataset.theme
+        ? document.documentElement.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      return `https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`;
+    };
+
+    function popupHtml(s) {
+      const src = (s.sources || []).map((id) => sources[id] ? `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].title.split('：')[0])}</a>` : '').filter(Boolean).join('、');
+      return `<h4>${esc(s.name)}</h4>
+        <div class="muted small">${esc(s.company)} · ${esc(s.country)} · ${esc(s.type)}</div>
+        <div><b>製程／技術：</b>${esc(s.nodes.join('、'))}</div>
+        <div><b>狀態：</b>${esc(s.status)}${s.start ? '（' + esc(s.start) + '）' : ''}</div>
+        ${s.capacity ? `<div><b>產能：</b>${esc(s.capacity)}</div>` : ''}
+        ${s.notes ? `<div style="margin-top:4px">${esc(s.notes)}</div>` : ''}
+        ${src ? `<div class="small muted" style="margin-top:6px">來源：${src}</div>` : ''}`;
+    }
+
+    function build() {
+      if (map) { map.invalidateSize(); return; }
+      if (typeof L === 'undefined') { $('#map').innerHTML = '<div class="empty">地圖元件載入失敗，請檢查網路連線。</div>'; return; }
+      map = L.map('map', { worldCopyJump: true, scrollWheelZoom: false }).setView([28, 60], 2);
+      tiles = L.tileLayer(tileUrl(), {
+        maxZoom: 18, subdomains: 'abcd',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      }).addTo(map);
+      map.on('click', () => map.scrollWheelZoom.enable());
+      sites.forEach((s) => {
+        const m = L.circleMarker([s.lat, s.lng], {
+          radius: 8, weight: 2, color: css('--surface') || '#fff', fillOpacity: .95,
+          fillColor: css(TYPE_COLOR[s.type].slice(4, -1)),
+        }).bindPopup(popupHtml(s), { maxWidth: 300 });
+        m.on('click', () => select(s.id, false));
+        markers[s.id] = m;
+      });
+      window.addEventListener('themechange', () => {
+        tiles.setUrl(tileUrl());
+        sites.forEach((s) => markers[s.id].setStyle({ color: css('--surface'), fillColor: css(TYPE_COLOR[s.type].slice(4, -1)) }));
+      });
+      apply(true);
+    }
+
+    function visible() {
+      const q = state.q.toLowerCase();
+      return sites.filter((s) => state.types.has(s.type)
+        && (!state.region || s.region === state.region)
+        && (!state.status || s.status === state.status)
+        && (!q || [s.name, s.company, s.country, s.notes, s.capacity, ...s.nodes].join(' ').toLowerCase().includes(q)));
+    }
+
+    function apply(fit) {
+      const vis = visible();
+      const ids = new Set(vis.map((s) => s.id));
+      if (map) sites.forEach((s) => { const m = markers[s.id]; ids.has(s.id) ? m.addTo(map) : m.remove(); });
+      $('#site-list').innerHTML = vis.length ? vis.map((s) => `
+        <div class="site-item${state.sel === s.id ? ' sel' : ''}" data-id="${esc(s.id)}" tabindex="0">
+          <div class="t"><i class="dot" style="background:${TYPE_COLOR[s.type]}"></i>${esc(s.name)} <span class="badge">${esc(s.status)}</span></div>
+          <div class="m">${esc(s.country)} · ${esc(s.nodes.join('、'))}</div>
+        </div>`).join('') : '<div class="empty">沒有符合條件的基地</div>';
+      if (fit && map && vis.length) {
+        if (state.region === '台灣') map.fitBounds(L.latLngBounds(vis.map((s) => [s.lat, s.lng])).pad(0.3));
+        else if (!state.region && !state.q && state.types.size === 3) map.setView([28, 60], 2);
+        else map.fitBounds(L.latLngBounds(vis.map((s) => [s.lat, s.lng])).pad(0.4), { maxZoom: 8 });
+      }
+      renderRegionChart(vis);
+    }
+
+    function select(id, fly = true) {
+      state.sel = id;
+      $$('.site-item').forEach((el) => el.classList.toggle('sel', el.dataset.id === id));
+      const s = sites.find((x) => x.id === id);
+      if (map && s && fly) { map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 7), { duration: .6 }); markers[id].openPopup(); }
+    }
+
+    $('#type-chips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      const t = b.dataset.type;
+      state.types.has(t) ? state.types.delete(t) : state.types.add(t);
+      b.setAttribute('aria-pressed', state.types.has(t));
+      apply(true);
+    });
+    $('#region-select').addEventListener('change', (e) => { state.region = e.target.value; apply(true); });
+    $('#status-select').addEventListener('change', (e) => { state.status = e.target.value; apply(true); });
+    $('#site-search').addEventListener('input', (e) => { state.q = e.target.value.trim(); apply(false); });
+    $('#site-list').addEventListener('click', (e) => { const it = e.target.closest('.site-item'); if (it) select(it.dataset.id); });
+    $('#site-list').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const it = e.target.closest('.site-item'); if (it) select(it.dataset.id); } });
+
+    onShow.map = () => requestAnimationFrame(build);
+    apply(false);
+  }
+
+  /* 各地區基地數：水平堆疊長條，依類型上色 */
+  function renderRegionChart(vis) {
+    const regions = [...new Set(vis.map((s) => s.region))];
+    const rows = regions.map((r) => ({ r, by: TYPE_ORDER.map((t) => ({ t, n: vis.filter((s) => s.region === r && s.type === t).length })) }))
+      .sort((a, b) => b.by.reduce((x, y) => x + y.n, 0) - a.by.reduce((x, y) => x + y.n, 0));
+    if (!rows.length) { $('#region-chart').innerHTML = '<div class="empty">無資料</div>'; return; }
+    const max = Math.max(...rows.map((r) => r.by.reduce((x, y) => x + y.n, 0)));
+    const W = 460, L0 = 110, rowH = 30, H = rows.length * rowH + 8, sc = (W - L0 - 30) / max;
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="各地區基地數">`;
+    rows.forEach((row, i) => {
+      const y = i * rowH + 6; let x = L0; const tot = row.by.reduce((a, b) => a + b.n, 0);
+      svg += `<text x="${L0 - 10}" y="${y + 14}" text-anchor="end">${esc(row.r)}</text>`;
+      row.by.forEach(({ t, n }) => {
+        if (!n) return; const w = n * sc;
+        svg += `<rect x="${x}" y="${y}" width="${Math.max(w - 2, 1)}" height="20" rx="4" fill="${TYPE_COLOR[t]}" data-tip="${esc(row.r)} · ${esc(t)}：${n} 處"></rect>`;
+        x += w;
+      });
+      svg += `<text class="val" x="${x + 6}" y="${y + 14}">${tot}</text>`;
+    });
+    svg += '</svg>';
+    $('#region-chart').innerHTML = svg + `<div class="legend">${TYPE_ORDER.map((t) => `<span><i class="dot" style="background:${TYPE_COLOR[t]}"></i>${t}</span>`).join('')}</div>`;
+    bindTips($('#region-chart'));
+  }
+
+  function bindTips(root) {
+    root.querySelectorAll('[data-tip]').forEach((el) => {
+      el.addEventListener('mousemove', (e) => showTip(el.dataset.tip, e));
+      el.addEventListener('mouseleave', hideTip);
+    });
+  }
+
+  /* ---------- Packaging ---------- */
+  function renderPackaging(p) {
+    // CoWoS：直條，實色到下緣、淺色延伸到上緣
+    const W = 480, H = 280, L0 = 48, B = 240, T = 24;
+    const max = 300000, ticks = [0, 100000, 200000, 300000];
+    const y = (v) => B - (v / max) * (B - T);
+    const bw = 56, step = (W - L0 - 20) / p.cowos.length;
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="CoWoS 月產能">`;
+    ticks.forEach((t) => {
+      svg += `<line class="gridline" x1="${L0}" x2="${W - 10}" y1="${y(t)}" y2="${y(t)}"/><text x="${L0 - 8}" y="${y(t) + 4}" text-anchor="end">${t / 10000}萬</text>`;
+    });
+    p.cowos.forEach((d, i) => {
+      const cx = L0 + step * i + step / 2, x = cx - bw / 2;
+      const tipTxt = `${esc(d.period)}：${esc(d.label)} 片/月<br>${esc(d.source)}`;
+      svg += `<g data-tip="${tipTxt}">`;
+      svg += `<rect x="${x - 6}" y="${T}" width="${bw + 12}" height="${B - T}" fill="transparent"/>`;
+      if (d.high > d.low) svg += `<rect x="${x}" y="${y(d.high)}" width="${bw}" height="${y(d.low) - y(d.high) + 4}" rx="4" fill="var(--s1-soft)"/>`;
+      svg += `<path d="M${x},${B} V${y(d.low) + 4} q0,-4 4,-4 H${x + bw - 4} q4,0 4,4 V${B} Z" fill="var(--s1)"/>`;
+      svg += `<text class="val" x="${cx}" y="${y(d.high) - 8}" text-anchor="middle">${esc(d.label)}</text>`;
+      svg += `<text x="${cx}" y="${B + 20}" text-anchor="middle">${esc(d.period)}</text></g>`;
+    });
+    svg += `<line class="axis" x1="${L0}" x2="${W - 10}" y1="${B}" y2="${B}"/></svg>`;
+    $('#cowos-chart').innerHTML = svg;
+    bindTips($('#cowos-chart'));
+
+    // 客戶配置：單一系列水平長條
+    const CW = 460, CL = 70, rh = 34;
+    let c = `<svg class="chart" viewBox="0 0 ${CW} ${p.customers.length * rh + 6}" role="img" aria-label="CoWoS 客戶配置">`;
+    p.customers.forEach((d, i) => {
+      const yy = i * rh + 4, w = (d.share / 100) * (CW - CL - 50);
+      const other = d.name === '其他';
+      c += `<g data-tip="${esc(d.name)}：約 ${d.share}%"><text x="${CL - 10}" y="${yy + 15}" text-anchor="end">${esc(d.name)}</text>
+        <rect x="${CL}" y="${yy}" width="${w}" height="22" rx="4" fill="${other ? 'var(--muted)' : 'var(--s1)'}"/>
+        <text class="val" x="${CL + w + 8}" y="${yy + 15}">${d.share}%</text></g>`;
+    });
+    $('#cust-chart').innerHTML = c + '</svg>';
+    $('#cust-note').textContent = p.customersNote;
+    bindTips($('#cust-chart'));
+
+    $('#copos-list').innerHTML = p.copos.map((t) => `<li>${esc(t)}</li>`).join('');
+    $('#pack-notes').innerHTML = p.notes.map((t) => `<li>${esc(t)}</li>`).join('');
+  }
+
+  /* ---------- Supply chain ---------- */
+  function renderSupply(rows) {
+    const rels = ['直接競爭', '高', '中', '低'];
+    const state = { rels: new Set(rels), stage: '', q: '', sort: null, dir: 1 };
+    $('#rel-chips').innerHTML = rels.map((r) => `<button class="chip" aria-pressed="true" data-rel="${r}">關聯：${r}</button>`).join(' ');
+    $('#stage-select').insertAdjacentHTML('beforeend', [...new Set(rows.map((r) => r.stage))].map((s) => `<option>${esc(s)}</option>`).join(''));
+    const tbody = $('#supply-table tbody');
+    const hl = (s, q) => q ? esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `<mark>${m}</mark>`) : esc(s);
+
+    function draw() {
+      const q = state.q.toLowerCase();
+      let list = rows.filter((r) => state.rels.has(r.relevance) && (!state.stage || r.stage === state.stage)
+        && (!q || [r.segment, ...r.global, ...r.taiwan, r.reason].join(' ').toLowerCase().includes(q)));
+      if (state.sort) list = [...list].sort((a, b) => state.sort === 'relevance'
+        ? (REL_ORDER[a.relevance] - REL_ORDER[b.relevance]) * state.dir
+        : a[state.sort].localeCompare(b[state.sort], 'zh-Hant') * state.dir);
+      tbody.innerHTML = list.length ? list.map((r) => `<tr>
+        <td><b>${hl(r.segment, state.q)}</b></td>
+        <td><span class="badge">${esc(r.stage)}</span></td>
+        <td>${r.global.length ? hl(r.global.join('、'), state.q) : '—'}</td>
+        <td>${hl(r.taiwan.join('、'), state.q)}</td>
+        <td><span class="rel rel-${esc(r.relevance)}">${esc(r.relevance)}</span>${r.reason ? `<div class="small muted">${hl(r.reason, state.q)}</div>` : ''}</td>
+      </tr>`).join('') : '<tr><td colspan="5" class="empty">沒有符合條件的環節</td></tr>';
+    }
+    $('#rel-chips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      const r = b.dataset.rel; state.rels.has(r) ? state.rels.delete(r) : state.rels.add(r);
+      b.setAttribute('aria-pressed', state.rels.has(r)); draw();
+    });
+    $('#stage-select').addEventListener('change', (e) => { state.stage = e.target.value; draw(); });
+    $('#supply-search').addEventListener('input', (e) => { state.q = e.target.value.trim(); draw(); });
+    $$('#supply-table th[data-k]').forEach((th) => th.addEventListener('click', () => {
+      const k = th.dataset.k; state.dir = state.sort === k ? -state.dir : 1; state.sort = k; draw();
+    }));
+    draw();
+  }
+
+  /* ---------- AUO ---------- */
+  function renderAUO(a, sources) {
+    const W = 640, H = 460, L0 = 56, R = 620, T = 20, B = 400;
+    const mx = (L0 + R) / 2, my = (T + B) / 2;
+    const px = (v) => L0 + (v / 100) * (R - L0), py = (v) => B - (v / 100) * (B - T);
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="AUO 切入點評估矩陣">
+      <rect x="${mx}" y="${T}" width="${R - mx}" height="${my - T}" fill="var(--tint)"/>
+      <line class="gridline" x1="${mx}" x2="${mx}" y1="${T}" y2="${B}"/><line class="gridline" x1="${L0}" x2="${R}" y1="${my}" y2="${my}"/>
+      <rect x="${L0}" y="${T}" width="${R - L0}" height="${B - T}" fill="none" class="axis" stroke="var(--axis)"/>
+      <text x="${R - 10}" y="${T + 20}" text-anchor="end" font-weight="600">優先投入</text>
+      <text x="${L0 + 10}" y="${T + 20}" font-weight="600">需合作補足能力</text>
+      <text x="${R - 10}" y="${B - 10}" text-anchor="end" font-weight="600">可快速變現</text>
+      <text x="${L0 + 10}" y="${B - 10}" font-weight="600">不建議主攻</text>
+      <text x="${mx}" y="${B + 30}" text-anchor="middle">與 AUO 現有技術、廠房的契合度（低 → 高）</text>
+      <text transform="translate(${L0 - 22} ${my}) rotate(-90)" text-anchor="middle">市場規模與戰略價值（低 → 高）</text>`;
+    a.entryPoints.forEach((e) => {
+      const x = px(e.fit), y = py(e.value), left = e.fit > 55;
+      svg += `<g class="pt" data-id="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)}">
+        <circle cx="${x}" cy="${y}" r="16" fill="transparent"/>
+        <circle cx="${x}" cy="${y}" r="${e.priority ? 9 : 7}" fill="${e.priority ? 'var(--s2)' : 'var(--muted)'}" stroke="var(--surface)" stroke-width="2"/>
+        <text x="${left ? x - 14 : x + 14}" y="${y + 4}" text-anchor="${left ? 'end' : 'start'}" class="${e.priority ? 'val' : ''}">${esc(e.name)}（${esc(e.timing)}）</text></g>`;
+    });
+    $('#matrix').innerHTML = svg + '</svg>';
+
+    function show(id) {
+      const e = a.entryPoints.find((x) => x.id === id) || a.entryPoints[0];
+      $$('#matrix .pt').forEach((g) => g.classList.toggle('sel', g.dataset.id === e.id));
+      $('#entry-detail').innerHTML = `<h3>${esc(e.name)} ${e.priority ? '<span class="badge hi">建議優先</span>' : ''}</h3>
+        <dl>
+          <div><dt>預估營收貢獻時間</dt><dd>${esc(e.timing)}</dd></div>
+          <div><dt>AUO 的優勢</dt><dd>${esc(e.advantage)}</dd></div>
+          <div><dt>主要障礙</dt><dd>${esc(e.barrier)}</dd></div>
+          <div><dt>競爭者</dt><dd>${esc(e.competitors)}</dd></div>
+          <div><dt>評分（分析判斷）</dt><dd>契合度 ${e.fit} · 價值 ${e.value}</dd></div>
+        </dl>
+        <p class="small muted" style="margin:12px 0 0">其他候選：${a.entryPoints.filter((x) => x.id !== e.id).map((x) => `<a href="#auo/${x.id}">${esc(x.name)}</a>`).join('、')}</p>`;
+    }
+    $('#matrix').addEventListener('click', (ev) => { const g = ev.target.closest('.pt'); if (g) location.hash = 'auo/' + g.dataset.id; });
+    $('#matrix').addEventListener('keydown', (ev) => { const g = ev.target.closest('.pt'); if (g && ev.key === 'Enter') location.hash = 'auo/' + g.dataset.id; });
+    onShow.auo = (arg) => show(arg);
+    show();
+
+    const srcLinks = (ids) => ids.map((id) => sources[id] ? `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].title.split('：')[0])}</a>` : '').filter(Boolean).join('、');
+    $('#status-table tbody').innerHTML = a.status.map((s) => `<tr><td><b>${esc(s.item)}</b></td><td>${esc(s.detail)}</td><td class="small">${srcLinks(s.sources)}</td></tr>`).join('');
+    $('#positioning').textContent = a.positioning;
+    $('#vs-innolux').textContent = a.vsInnolux;
+    $('#risks').innerHTML = a.risks.map((r) => `<li>${esc(r)}</li>`).join('');
+    const checked = store.get('watchlist', {});
+    $('#watchlist').innerHTML = a.watchlist.map((w, i) => `<li><input type="checkbox" id="w${i}" ${(checked[w.text] ?? w.done) ? 'checked' : ''}><label for="w${i}">${esc(w.text)}</label></li>`).join('');
+    $('#watchlist').addEventListener('change', (e) => {
+      const i = +e.target.id.slice(1); checked[a.watchlist[i].text] = e.target.checked; store.set('watchlist', checked);
+    });
+  }
+
+  /* ---------- News ---------- */
+  function renderNews(issues) {
+    issues.sort((a, b) => b.date.localeCompare(a.date));
+    const state = { cats: new Set(NEWS_CATS), q: '', cur: issues[0]?.date };
+    $('#cat-chips').innerHTML = NEWS_CATS.map((c) => `<button class="chip" aria-pressed="true" data-cat="${c}">${c}</button>`).join(' ');
+
+    const itemHtml = (it) => `<div class="news-item"><div class="d">${esc(it.date)}</div><div>
+      <div><a href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b></a><span class="badge cat">${esc(it.category)}</span></div>
+      <div class="small">${esc(it.summary)}</div></div></div>`;
+
+    function nav() {
+      $('#issue-nav').innerHTML = issues.map((is) => `<button data-d="${is.date}" class="${!state.q && is.date === state.cur ? 'active' : ''}">第 ${is.issue} 期<small>${is.date}</small></button>`).join('');
+    }
+    function body() {
+      const q = state.q.toLowerCase();
+      if (q) {
+        const hits = issues.flatMap((is) => is.items.filter((it) => state.cats.has(it.category)
+          && [it.title, it.summary].join(' ').toLowerCase().includes(q)).map((it) => ({ ...it, issue: is.issue })));
+        $('#issue-body').innerHTML = `<div class="card"><h3>搜尋「${esc(state.q)}」：${hits.length} 則</h3>${hits.map(itemHtml).join('') || '<div class="empty">沒有結果</div>'}</div>`;
+        return;
+      }
+      const is = issues.find((x) => x.date === state.cur);
+      if (!is) { $('#issue-body').innerHTML = '<div class="empty">尚無期數</div>'; return; }
+      const groups = NEWS_CATS.filter((c) => state.cats.has(c)).map((c) => ({ c, items: is.items.filter((it) => it.category === c) })).filter((g) => g.items.length);
+      $('#issue-body').innerHTML = `
+        <div class="card summary-card"><h2>第 ${is.issue} 期｜${esc(is.date)}</h2><p style="margin:6px 0 0">${esc(is.headline)}</p></div>
+        ${groups.map((g) => `<div class="card" style="margin-top:14px"><h3>${esc(g.c)}</h3>${g.items.map(itemHtml).join('')}</div>`).join('')}
+        ${is.unverified?.length ? `<div class="card" style="margin-top:14px"><h3>待查證</h3><ul class="plain small">${is.unverified.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}
+        <div class="card" style="margin-top:14px"><h3>對 AUO 切入點的意涵</h3><ol class="impl">${is.implications.map((m) => `<li><b>${esc(m.title)}</b>：${esc(m.body)}</li>`).join('')}</ol></div>
+        <div class="card" style="margin-top:14px"><h3>下期追蹤</h3><ul class="plain">${is.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+    }
+    $('#issue-nav').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.cur = b.dataset.d; state.q = ''; $('#news-search').value = ''; location.hash = 'news/' + state.cur;
+    });
+    $('#cat-chips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      const c = b.dataset.cat; state.cats.has(c) ? state.cats.delete(c) : state.cats.add(c);
+      b.setAttribute('aria-pressed', state.cats.has(c)); body();
+    });
+    $('#news-search').addEventListener('input', (e) => { state.q = e.target.value.trim(); nav(); body(); });
+    onShow.news = (arg) => { if (arg && issues.some((x) => x.date === arg)) state.cur = arg; nav(); body(); };
+    nav(); body();
+
+    // 首頁的最新一期
+    const latest = issues[0];
+    $('#latest-news').innerHTML = latest ? `<h3>第 ${latest.issue} 期｜${esc(latest.date)}</h3><p style="margin:0 0 6px">${esc(latest.headline)}</p>
+      ${latest.items.slice(0, 4).map(itemHtml).join('')}<p style="margin:10px 0 0"><a href="#news/${latest.date}">閱讀完整一期 →</a></p>` : '<div class="empty">尚無期數</div>';
+  }
+
+  /* ---------- Sources ---------- */
+  function renderSources(sources) {
+    const tiers = {};
+    Object.values(sources).forEach((s) => (tiers[s.tier] ||= []).push(s));
+    $('#source-list').innerHTML = Object.entries(tiers).map(([t, list]) => `<div class="card" style="margin-bottom:14px"><h3>${esc(t)}</h3><ul class="plain">
+      ${list.sort((a, b) => b.date.localeCompare(a.date)).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted small">${esc(s.date)}</span></li>`).join('')}</ul></div>`).join('');
+  }
+
+  /* ---------- Boot ---------- */
+  async function boot() {
+    initTheme();
+    try {
+      const [meta, sites, packaging, supply, auo, sources, newsIdx] = await Promise.all([
+        getJSON('data/meta.json'), getJSON('data/sites.json'), getJSON('data/packaging.json'),
+        getJSON('data/supply-chain.json'), getJSON('data/auo.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'),
+      ]);
+      const issues = await Promise.all(newsIdx.issues.map((d) => getJSON(`data/news/${d}.json`)));
+      renderOverview(meta);
+      initMap(sites, sources);
+      renderPackaging(packaging);
+      renderSupply(supply);
+      renderAUO(auo, sources);
+      renderNews(issues);
+      renderSources(sources);
+    } catch (err) {
+      console.error(err);
+      $('main').innerHTML = `<div class="card"><h2>資料載入失敗</h2><p>${esc(err.message)}</p>
+        <p class="muted">若是直接雙擊開啟 index.html，瀏覽器會擋下資料檔。請改用本機伺服器（在資料夾內執行 <code>python3 -m http.server</code>，再開 http://localhost:8000），或放上 GitHub Pages。</p></div>`;
+      return;
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  }
+  boot();
+})();

@@ -1,0 +1,15 @@
+[
+  { "segment": "前段設備（曝光、蝕刻、薄膜）", "stage": "前段晶圓", "global": ["ASML", "應材", "科林", "TEL", "KLA"], "taiwan": ["少，多為零組件與廠務"], "relevance": "低", "reason": "" },
+  { "segment": "廠務與無塵室", "stage": "前段晶圓", "global": [], "taiwan": ["漢唐", "帆宣"], "relevance": "低", "reason": "AUO 自有廠務團隊" },
+  { "segment": "特化與氣體", "stage": "材料", "global": ["默克"], "taiwan": ["台塑德山", "新應材", "實聯"], "relevance": "低", "reason": "" },
+  { "segment": "先進封裝濕製程", "stage": "先進封裝", "global": ["TEL", "Screen"], "taiwan": ["辛耘", "弘塑"], "relevance": "中", "reason": "面板濕製程經驗可用" },
+  { "segment": "自動化與搬送", "stage": "先進封裝", "global": [], "taiwan": ["家登", "盟立", "萬潤"], "relevance": "中", "reason": "大板搬送" },
+  { "segment": "熱製程", "stage": "先進封裝", "global": [], "taiwan": ["志聖", "印能"], "relevance": "中", "reason": "" },
+  { "segment": "AOI 光學檢測", "stage": "先進封裝", "global": ["KLA"], "taiwan": ["大量", "倍利科", "晶彩科"], "relevance": "中", "reason": "晶彩科原為面板檢測廠" },
+  { "segment": "切割、研磨、雷射", "stage": "先進封裝", "global": ["DISCO"], "taiwan": ["鈦昇"], "relevance": "中", "reason": "" },
+  { "segment": "封裝材料與抗翹曲", "stage": "材料", "global": [], "taiwan": ["晶化科技", "山太士", "碩正"], "relevance": "中", "reason": "" },
+  { "segment": "載板（ABF）", "stage": "載板", "global": ["Ibiden", "Shinko"], "taiwan": ["欣興"], "relevance": "高", "reason": "玻璃基板為下一代替代" },
+  { "segment": "封測代工（OSAT）", "stage": "後段封測", "global": ["Amkor"], "taiwan": ["日月光", "力成"], "relevance": "高", "reason": "力成 3 年投入超過 500 億元擴面板級封裝" },
+  { "segment": "測試", "stage": "後段封測", "global": [], "taiwan": ["鴻勁", "漢測", "致茂"], "relevance": "低", "reason": "" },
+  { "segment": "面板級封裝（FOPLP）", "stage": "先進封裝", "global": [], "taiwan": ["群創（已量產）", "友達（開發中）"], "relevance": "直接競爭", "reason": "群創 FOPLP 月產能約 1,000 至 2,000 片（約 70 公分見方），已出貨低軌衛星射頻晶片" }
+]

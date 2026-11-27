@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台積電供應鏈與 AUO</title>
+  <meta name="description" content="台積電全球產能配置、先進封裝、上下游供應鏈與友達（AUO）半導體切入點的互動分析，每週更新。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='4' width='24' height='24' rx='5' fill='%23257de0'/><rect x='10' y='10' width='12' height='12' rx='2' fill='white'/></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview">半導體情報站<small id="updated"></small></a>
+      <nav class="tabs" aria-label="主選單">
+        <a href="#overview">總覽</a>
+        <a href="#map">全球產能地圖</a>
+        <a href="#packaging">先進封裝</a>
+        <a href="#supply">供應鏈</a>
+        <a href="#auo">AUO 切入點</a>
+        <a href="#news">每週情報</a>
+        <a href="#sources">資料來源</a>
+      </nav>
+      <button class="icon-btn" id="theme-btn" title="切換深淺色" aria-label="切換深淺色"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 總覽 -->
+    <section class="view" id="view-overview">
+      <h1 id="site-title"></h1>
+      <p class="lede" id="site-subtitle"></p>
+      <div class="card summary-card"><h3>結論</h3><p id="summary" style="margin:0"></p></div>
+      <div class="grid kpi" id="kpis"></div>
+      <div class="section-head"><h2>五個重點</h2></div>
+      <ul class="highlights" id="highlights"></ul>
+      <div class="section-head"><h2>最新一期情報</h2><a href="#news">看全部 →</a></div>
+      <div class="card" id="latest-news"></div>
+    </section>
+
+    <!-- 地圖 -->
+    <section class="view" id="view-map">
+      <h1>台積電全球產能地圖</h1>
+      <p class="lede">2 奈米、3 奈米與 CoWoS 先進封裝全部在台灣；海外廠以美國的 4/3 奈米和日、德、中的成熟製程為主。點選地圖或清單看各廠細節。</p>
+      <div class="filters" id="map-filters">
+        <span id="type-chips"></span>
+        <select id="region-select" aria-label="地區"><option value="">全部地區</option></select>
+        <select id="status-select" aria-label="狀態"><option value="">全部狀態</option></select>
+        <input type="search" id="site-search" placeholder="搜尋廠名、製程…" aria-label="搜尋">
+      </div>
+      <div class="map-wrap">
+        <div id="map" role="region" aria-label="產能地圖"></div>
+        <div class="card site-list" id="site-list"></div>
+      </div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card">
+          <h3>各地區基地數</h3>
+          <div id="region-chart"></div>
+        </div>
+        <div class="card">
+          <h3>注意事項</h3>
+          <ul class="plain small">
+            <li>2 奈米產能各家說法不一：自由時報（2026-01-03）稱年內最大月產能 14 萬片；科技新報（2026-09-21）稱 2026 年底約 9 萬片。</li>
+            <li>資本支出：2026 年 1 月法說指引 520 億至 560 億美元，約 10% 至 20% 用於先進封裝；上修至 600 億至 640 億美元的報導未確認為正式指引。</li>
+            <li>海外占比 6% 與 2030 年 12% 至 15% 為 Deluair 分析估計。</li>
+            <li>座標為園區層級示意，非精確廠址。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 先進封裝 -->
+    <section class="view" id="view-packaging">
+      <h1>先進封裝產能</h1>
+      <p class="lede">CoWoS 月產能三年內要放大約五倍，但無法無限加大晶圓，所以台積電開發方形面板的 CoPoS，這正是面板業的專長。</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>CoWoS 月產能（12 吋片）</h3>
+          <p class="small muted" style="margin:0 0 8px">實色為區間下緣，淺色延伸到上緣；滑過長條看來源</p>
+          <div id="cowos-chart"></div>
+        </div>
+        <div class="card">
+          <h3>2026 年 CoWoS 客戶配置</h3>
+          <p class="small muted" style="margin:0 0 8px" id="cust-note"></p>
+          <div id="cust-chart"></div>
+        </div>
+      </div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h3>CoPoS（面板級 CoWoS）</h3><ul class="plain" id="copos-list"></ul></div>
+        <div class="card"><h3>其他觀察</h3><ul class="plain" id="pack-notes"></ul></div>
+      </div>
+    </section>
+
+    <!-- 供應鏈 -->
+    <section class="view" id="view-supply">
+      <h1>上下游供應鏈</h1>
+      <p class="lede">前段晶圓的關鍵設備仍由國際大廠掌握，台廠的機會集中在先進封裝的濕製程、自動化、熱製程、檢測與材料；CoPoS 首批供應商名單中尚無面板廠。</p>
+      <div class="filters">
+        <span id="rel-chips"></span>
+        <select id="stage-select" aria-label="環節"><option value="">全部環節</option></select>
+        <input type="search" id="supply-search" placeholder="搜尋廠商…" aria-label="搜尋廠商">
+      </div>
+      <div class="table-wrap">
+        <table id="supply-table">
+          <thead><tr>
+            <th data-k="segment">環節</th><th data-k="stage">類別</th><th>國際主要廠商</th><th>台灣主要廠商</th><th data-k="relevance">與 AUO 的關聯 ↕</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small muted">廠商名單取自天下雜誌／今周刊（2026-05-06）、經濟日報（2026-03-25）與 104 職場力（2026-03-05）。「與 AUO 的關聯」為分析判斷。</p>
+    </section>
+
+    <!-- AUO -->
+    <section class="view" id="view-auo">
+      <h1>AUO 切入點評估</h1>
+      <p class="lede">玻璃核心基板與 CoPoS 面板級加工是契合度與價值兼具的兩個環節；舊廠活化與大板設備服務變現最快，但價值較低。點選圖上的點看細節。</p>
+      <div class="matrix-wrap">
+        <div class="card"><div id="matrix"></div>
+          <div class="legend"><span><i class="dot" style="background:var(--s2)"></i>建議優先</span><span><i class="dot" style="background:var(--muted)"></i>其他候選</span><span>位置為分析判斷</span></div>
+        </div>
+        <div class="card detail" id="entry-detail"></div>
+      </div>
+
+      <div class="section-head"><h2>AUO 現況盤點</h2></div>
+      <div class="table-wrap"><table id="status-table"><thead><tr><th>項目</th><th>已確認現況</th><th>來源</th></tr></thead><tbody></tbody></table></div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h3>管理層定位</h3><p id="positioning" style="margin:0"></p></div>
+        <div class="card"><h3>與群創的差異</h3><p id="vs-innolux" style="margin:0"></p></div>
+      </div>
+
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h3>風險</h3><ul class="plain" id="risks"></ul></div>
+        <div class="card"><h3>追蹤清單</h3><p class="small muted" style="margin:0 0 8px">勾選狀態只存在你的瀏覽器</p><ul class="checklist" id="watchlist"></ul></div>
+      </div>
+    </section>
+
+    <!-- 每週情報 -->
+    <section class="view" id="view-news">
+      <h1>每週情報</h1>
+      <p class="lede">每週一新增一期，追蹤台積電、主要供應鏈夥伴與 AUO 的半導體動態，並說明對 AUO 切入點的意涵。</p>
+      <div class="filters">
+        <span id="cat-chips"></span>
+        <input type="search" id="news-search" placeholder="搜尋所有期數…" aria-label="搜尋情報">
+      </div>
+      <div class="news-layout">
+        <div class="issue-nav" id="issue-nav"></div>
+        <div id="issue-body"></div>
+      </div>
+    </section>
+
+    <!-- 資料來源 -->
+    <section class="view" id="view-sources">
+      <h1>資料來源</h1>
+      <p class="lede" id="disclaimer"></p>
+      <div id="source-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footer-text"></span>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
