@@ -9,7 +9,7 @@
   --grid: #e6e6e3;
   --axis: #b9b9b4;
   --s1: #257de0;   /* 晶圓廠 / 主色 */
-  --s2: #f47230;   /* AUO */
+  --s2: #f47230;   /* 公司 */
   --s3: #00b894;   /* 先進封裝 */
   --s1-soft: #cce3fd;
   --muted: #a9a9a4;
@@ -129,6 +129,11 @@ input[type="search"] { flex: 1 1 200px; max-width: 320px; }
 .leaflet-popup-content { font-family: inherit; font-size: 13.5px; line-height: 1.55; margin: 12px 14px !important; }
 .leaflet-popup-content h4 { margin: 0 0 4px; font-size: 15px; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--text-2); }
+.base-tiles { filter: saturate(.35) brightness(1.03); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .base-tiles { filter: invert(1) hue-rotate(180deg) brightness(.85) saturate(.3); }
+}
+:root[data-theme="dark"] .base-tiles { filter: invert(1) hue-rotate(180deg) brightness(.85) saturate(.3); }
 .region-bars { display: grid; gap: 8px; }
 
 /* Tables */

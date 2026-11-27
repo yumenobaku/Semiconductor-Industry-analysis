@@ -1,25 +1,143 @@
 {
-  "auo-pr": { "title": "友達新聞稿：瞄準 AI 世代核心 友達 SEMICON Taiwan 秀關鍵實力", "url": "https://www.auo.com/zh-TW/News_Archive/detail/News_Archive_Product_20260831", "date": "2026-08-31", "tier": "公司與新聞" },
-  "bnext": { "title": "數位時代：友達 AI 與半導體布局進度", "url": "https://www.bnext.com.tw/article/92686/auo-semiconductor-glass-core-micro-led-20261017", "date": "2026-10-17", "tier": "公司與新聞" },
-  "taipeitimes-kumamoto": { "title": "Taipei Times：TSMC's Kumamoto fab swings to profit in Q1", "url": "https://www.taipeitimes.com/News/front/archives/2026/05/18/2003857513", "date": "2026-05-18", "tier": "公司與新聞" },
-  "taipeitimes-az": { "title": "Taipei Times：美國總統將主持亞利桑那擴廠動土", "url": "https://www.taipeitimes.com/News/biz/archives/2026/11/26/2003868390", "date": "2026-11-26", "tier": "公司與新聞" },
-  "ltn-2nm": { "title": "自由時報：台積電 2 奈米今年最大月產能 14 萬片", "url": "https://ec.ltn.com.tw/article/paper/1738454", "date": "2026-01-03", "tier": "公司與新聞" },
-  "technews-2nm": { "title": "科技新報：台積電 2 奈米與 3 奈米產能", "url": "https://technews.tw/2026/09/21/tsmcs-2nm-and-3nm-production-capacity-is-booming/", "date": "2026-09-21", "tier": "公司與新聞" },
-  "digitimes-2nm": { "title": "DIGITIMES：台積 2 奈米準時報到 寶山、高雄、AZ 廠同步大擴產", "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=730870", "date": "2025-08-27", "tier": "公司與新聞" },
-  "ctee-copos": { "title": "工商時報：CoPoS 測試線雙線並行", "url": "https://www.ctee.com.tw/news/20260616700047-430501", "date": "2026-06-16", "tier": "公司與新聞" },
-  "ctee-1102": { "title": "工商時報：台積電買下友達中科廠、友達建玻璃基板試產線", "url": "https://www.ctee.com.tw/news/20261102700058-439901", "date": "2026-11-02", "tier": "公司與新聞" },
-  "tsmc-6k": { "title": "台積電 11 月 6-K 申報（NT$388 億資產取得）", "url": "https://www.stockwatch.live/us/news/taiwan-semiconductor-manufacturing-co-tsmc-reports-shareholding-changes-and-nt388b-asset-acquisition-ece96b34-b7f9-4a60-8807-c38bfc5d6ad8", "date": "2026-11-25", "tier": "公司與新聞" },
-  "cnyes": { "title": "鉅亨網：友達彭双浪談半導體定位", "url": "https://news.cnyes.com/news/id/6632784", "date": "2026-10-18", "tier": "公司與新聞" },
-  "businesstoday": { "title": "今周刊（轉載天下雜誌）：CoPoS 首批供應商", "url": "https://www.businesstoday.com.tw/article/category/183008/post/202604240043/", "date": "2026-05-06", "tier": "公司與新聞" },
-  "udn": { "title": "經濟日報：台積電擴產供應鏈跨旺", "url": "https://money.udn.com/money/amp/story/5607/9401915", "date": "2026-03-25", "tier": "公司與新聞" },
-  "104": { "title": "104 職場力：台積電供應鏈全解析", "url": "https://blog.104.com.tw/tsmc-taiwan-semiconductor-supply-chain-2nm-cowos/", "date": "2026-03-05", "tier": "公司與新聞" },
-  "dqindia": { "title": "DQ India：TSMC CoWoS and CoPoS advances", "url": "https://www.dqindia.com/esdm/tsmc-says-cowos-offers-industrys-largest-reticle-size-packaging-amid-intel-emib-rivalry-copos-advances-11745554", "date": "2026-04-23", "tier": "公司與新聞" },
-  "trendforce-osat": { "title": "TrendForce：ASE/SPIL nears Arizona expansion as TSMC, Amkor step up", "url": "https://www.trendforce.com/news/2026/09/15/news-ases-spil-reportedly-nears-arizona-expansion-as-tsmc-amkor-step-up-u-s-advanced-packaging-push/", "date": "2026-09-15", "tier": "公司與新聞" },
-  "vlsi-cowos": { "title": "VLSI：CoWoS Prices Rise Up to 20%", "url": "https://www.vlsi.kr/en/cowos-price-hike-mb-en/", "date": "2026-10-27", "tier": "分析與評論（可信度較低）" },
-  "atlaspcb": { "title": "AtlasPCB：TSMC CoPoS and CoWoS capacity", "url": "https://www.atlaspcb.com/news/news-tsmc-copos-cowos-advanced-packaging-capacity-2026/", "date": "2026-05-10", "tier": "分析與評論（可信度較低）" },
-  "tokenring": { "title": "TokenRing：TSMC to quadruple advanced packaging capacity", "url": "https://markets.financialcontent.com/stocks/article/tokenring-2026-2-5-tsmc-to-quadruple-advanced-packaging-capacity-reaching-130000-cowos-wafers-monthly-by-late-2026", "date": "2026-02-05", "tier": "分析與評論（可信度較低）" },
-  "deluair": { "title": "Deluair：TSMC's three continent fab ramp", "url": "https://deluair.com/consultancy/insights/tsmc-overseas-fab-ramp-2026", "date": "2026-04-26", "tier": "分析與評論（可信度較低）" },
-  "blackridge": { "title": "Black Ridge Research：TSMC fabs list", "url": "https://www.blackridgeresearch.com/blog/list-of-tsmc-fabs-in-taiwan-arizona-kumamoto", "date": "2026-10-12", "tier": "分析與評論（可信度較低）" },
-  "aiposthub": { "title": "AI 郵報：友達切入 FOPLP 與玻璃核心載板", "url": "https://www.aiposthub.com/auo-2409-foplp-glass-core-substrate-2028/", "date": "2026-11-23", "tier": "分析與評論（可信度較低）" },
-  "vocus": { "title": "方格子：面板雙虎的半導體轉身", "url": "https://vocus.cc/article/6ab0a7e7fd89780001f61d69", "date": "2026-09-21", "tier": "分析與評論（可信度較低）" }
+  "co-pr": {
+    "title": "公司新聞稿：SEMICON Taiwan 半導體布局",
+    "url": "",
+    "date": "2026-08-31",
+    "tier": "公司與新聞",
+    "private": true
+  },
+  "bnext": {
+    "title": "數位時代：公司 AI 與半導體布局進度",
+    "url": "",
+    "date": "2026-10-17",
+    "tier": "公司與新聞",
+    "private": true
+  },
+  "taipeitimes-kumamoto": {
+    "title": "Taipei Times：TSMC's Kumamoto fab swings to profit in Q1",
+    "url": "https://www.taipeitimes.com/News/front/archives/2026/05/18/2003857513",
+    "date": "2026-05-18",
+    "tier": "公司與新聞"
+  },
+  "taipeitimes-az": {
+    "title": "Taipei Times：美國總統將主持亞利桑那擴廠動土",
+    "url": "https://www.taipeitimes.com/News/biz/archives/2026/11/26/2003868390",
+    "date": "2026-11-26",
+    "tier": "公司與新聞"
+  },
+  "ltn-2nm": {
+    "title": "自由時報：台積電 2 奈米今年最大月產能 14 萬片",
+    "url": "https://ec.ltn.com.tw/article/paper/1738454",
+    "date": "2026-01-03",
+    "tier": "公司與新聞"
+  },
+  "technews-2nm": {
+    "title": "科技新報：台積電 2 奈米與 3 奈米產能",
+    "url": "https://technews.tw/2026/09/21/tsmcs-2nm-and-3nm-production-capacity-is-booming/",
+    "date": "2026-09-21",
+    "tier": "公司與新聞"
+  },
+  "digitimes-2nm": {
+    "title": "DIGITIMES：台積 2 奈米準時報到 寶山、高雄、AZ 廠同步大擴產",
+    "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=730870",
+    "date": "2025-08-27",
+    "tier": "公司與新聞"
+  },
+  "ctee-copos": {
+    "title": "工商時報：CoPoS 測試線雙線並行",
+    "url": "https://www.ctee.com.tw/news/20260616700047-430501",
+    "date": "2026-06-16",
+    "tier": "公司與新聞"
+  },
+  "ctee-1102": {
+    "title": "工商時報：台積電買下公司中科廠、公司建玻璃基板試產線",
+    "url": "https://www.ctee.com.tw/news/20261102700058-439901",
+    "date": "2026-11-02",
+    "tier": "公司與新聞"
+  },
+  "tsmc-6k": {
+    "title": "台積電 11 月 6-K 申報（NT$388 億資產取得）",
+    "url": "https://www.stockwatch.live/us/news/taiwan-semiconductor-manufacturing-co-tsmc-reports-shareholding-changes-and-nt388b-asset-acquisition-ece96b34-b7f9-4a60-8807-c38bfc5d6ad8",
+    "date": "2026-11-25",
+    "tier": "公司與新聞"
+  },
+  "cnyes": {
+    "title": "鉅亨網：公司董事長談半導體定位",
+    "url": "https://news.cnyes.com/news/id/6632784",
+    "date": "2026-10-18",
+    "tier": "公司與新聞"
+  },
+  "businesstoday": {
+    "title": "今周刊（轉載天下雜誌）：CoPoS 首批供應商",
+    "url": "https://www.businesstoday.com.tw/article/category/183008/post/202604240043/",
+    "date": "2026-05-06",
+    "tier": "公司與新聞"
+  },
+  "udn": {
+    "title": "經濟日報：台積電擴產供應鏈跨旺",
+    "url": "https://money.udn.com/money/amp/story/5607/9401915",
+    "date": "2026-03-25",
+    "tier": "公司與新聞"
+  },
+  "104": {
+    "title": "104 職場力：台積電供應鏈全解析",
+    "url": "https://blog.104.com.tw/tsmc-taiwan-semiconductor-supply-chain-2nm-cowos/",
+    "date": "2026-03-05",
+    "tier": "公司與新聞"
+  },
+  "dqindia": {
+    "title": "DQ India：TSMC CoWoS and CoPoS advances",
+    "url": "https://www.dqindia.com/esdm/tsmc-says-cowos-offers-industrys-largest-reticle-size-packaging-amid-intel-emib-rivalry-copos-advances-11745554",
+    "date": "2026-04-23",
+    "tier": "公司與新聞"
+  },
+  "trendforce-osat": {
+    "title": "TrendForce：ASE/SPIL nears Arizona expansion as TSMC, Amkor step up",
+    "url": "https://www.trendforce.com/news/2026/09/15/news-ases-spil-reportedly-nears-arizona-expansion-as-tsmc-amkor-step-up-u-s-advanced-packaging-push/",
+    "date": "2026-09-15",
+    "tier": "公司與新聞"
+  },
+  "vlsi-cowos": {
+    "title": "VLSI：CoWoS Prices Rise Up to 20%",
+    "url": "https://www.vlsi.kr/en/cowos-price-hike-mb-en/",
+    "date": "2026-10-27",
+    "tier": "分析與評論（可信度較低）"
+  },
+  "atlaspcb": {
+    "title": "AtlasPCB：TSMC CoPoS and CoWoS capacity",
+    "url": "https://www.atlaspcb.com/news/news-tsmc-copos-cowos-advanced-packaging-capacity-2026/",
+    "date": "2026-05-10",
+    "tier": "分析與評論（可信度較低）"
+  },
+  "tokenring": {
+    "title": "TokenRing：TSMC to quadruple advanced packaging capacity",
+    "url": "https://markets.financialcontent.com/stocks/article/tokenring-2026-2-5-tsmc-to-quadruple-advanced-packaging-capacity-reaching-130000-cowos-wafers-monthly-by-late-2026",
+    "date": "2026-02-05",
+    "tier": "分析與評論（可信度較低）"
+  },
+  "deluair": {
+    "title": "Deluair：TSMC's three continent fab ramp",
+    "url": "https://deluair.com/consultancy/insights/tsmc-overseas-fab-ramp-2026",
+    "date": "2026-04-26",
+    "tier": "分析與評論（可信度較低）"
+  },
+  "blackridge": {
+    "title": "Black Ridge Research：TSMC fabs list",
+    "url": "https://www.blackridgeresearch.com/blog/list-of-tsmc-fabs-in-taiwan-arizona-kumamoto",
+    "date": "2026-10-12",
+    "tier": "分析與評論（可信度較低）"
+  },
+  "aiposthub": {
+    "title": "AI 郵報：面板廠切入 FOPLP 與玻璃核心載板",
+    "url": "",
+    "date": "2026-11-23",
+    "tier": "分析與評論（可信度較低）",
+    "private": true
+  },
+  "vocus": {
+    "title": "方格子：面板雙虎的半導體轉身",
+    "url": "https://vocus.cc/article/6ab0a7e7fd89780001f61d69",
+    "date": "2026-09-21",
+    "tier": "分析與評論（可信度較低）"
+  }
 }

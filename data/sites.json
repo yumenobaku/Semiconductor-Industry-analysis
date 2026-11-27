@@ -77,22 +77,22 @@
     "nodes": ["CoPoS"], "category": "先進封裝",
     "status": "試產", "start": "2028–2029（市場預期量產）",
     "capacity": "試產線；2026 年 2 月主要設備裝機，6 月全線建置",
-    "notes": "「雙線並行」：一條由歐美設備大廠主導，一條導入台灣設備。面板尺寸傳為 510×515 mm。AUO 最關鍵的觀察點。",
+    "notes": "「雙線並行」：一條由歐美設備大廠主導，一條導入台灣設備。面板尺寸傳為 510×515 mm。公司最關鍵的觀察點。",
     "sources": ["ctee-copos", "dqindia", "atlaspcb"]
   },
   {
-    "id": "tw-auo-taichung", "name": "友達中科廠（已售予台積電）", "company": "友達 → 台積電", "country": "台灣", "region": "台灣", "type": "AUO 相關",
+    "id": "tw-co-taichung", "name": "公司中科廠（已售予台積電）", "company": "公司 → 台積電", "country": "台灣", "region": "台灣", "type": "公司相關",
     "lat": 24.225, "lng": 120.605,
-    "nodes": ["5 代線", "7.5 代線"], "category": "AUO 相關",
+    "nodes": ["5 代線", "7.5 代線"], "category": "公司相關",
     "status": "交易完成", "start": "2026-10",
     "capacity": "約 16.6 萬坪",
-    "notes": "台積電以 NT$388 億取得，友達估處分利益約 NT$185 億；台積電製程規劃尚未公布。",
+    "notes": "台積電以 NT$388 億取得，公司估處分利益約 NT$185 億；台積電製程規劃尚未公布。",
     "sources": ["ctee-1102", "tsmc-6k"]
   },
   {
-    "id": "tw-auo-glass", "name": "友達玻璃基板試產線", "company": "友達", "country": "台灣", "region": "台灣", "type": "AUO 相關",
+    "id": "tw-co-glass", "name": "公司玻璃基板試產線", "company": "公司", "country": "台灣", "region": "台灣", "type": "公司相關",
     "lat": 24.782, "lng": 121.005,
-    "nodes": ["TGV", "RDL", "玻璃核心基板"], "category": "AUO 相關",
+    "nodes": ["TGV", "RDL", "玻璃核心基板"], "category": "公司相關",
     "status": "規劃／建置", "start": "",
     "capacity": "支援 510×515 mm 玻璃",
     "notes": "董事會通過 NT$57.28 億資本支出。地點未公開，地圖位置以新竹總部示意。",

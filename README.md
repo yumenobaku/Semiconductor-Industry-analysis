@@ -1,16 +1,16 @@
-# 半導體情報站：台積電供應鏈與 AUO 切入點
+# 半導體情報站：台積電供應鏈與公司切入點
 
-互動式靜態網站，整理台積電全球產能配置、先進封裝、上下游供應鏈，以及友達（AUO）在半導體的切入機會，並每週更新情報。不需要任何建置工具，直接放上 GitHub Pages 即可。
+互動式靜態網站，整理台積電全球產能配置、先進封裝、上下游供應鏈，以及公司在半導體的切入機會，並每週更新情報。不需要任何建置工具，直接放上 GitHub Pages 即可。
 
 ## 網站內容
 
 | 分頁 | 互動功能 |
 |---|---|
 | 總覽 | 結論、關鍵數字、五個重點、最新一期情報 |
-| 全球產能地圖 | 可縮放地圖；依類型（晶圓廠／先進封裝／AUO 相關）、地區、狀態篩選；搜尋；點選看產能與來源 |
+| 全球產能地圖 | 可縮放地圖；依類型（晶圓廠／先進封裝／公司相關）、地區、狀態篩選；搜尋；點選看產能與來源 |
 | 先進封裝 | CoWoS 月產能區間圖、客戶配置、CoPoS 進度 |
 | 供應鏈 | 可篩選、搜尋、排序的上下游廠商表 |
-| AUO 切入點 | 可點選的 2×2 評估矩陣、現況盤點、風險、追蹤清單（勾選狀態存在瀏覽器） |
+| 公司切入點 | 可點選的 2×2 評估矩陣、現況盤點、風險、追蹤清單（勾選狀態存在瀏覽器） |
 | 每週情報 | 期數切換、分類篩選、跨期搜尋 |
 | 資料來源 | 全部來源，依可信度分組 |
 
@@ -42,7 +42,7 @@ python3 -m http.server 8000
 | `data/sites.json` | 地圖上的每個基地（座標、製程、狀態、產能、來源） |
 | `data/packaging.json` | CoWoS 產能區間、客戶配置、CoPoS 進度 |
 | `data/supply-chain.json` | 供應鏈環節與廠商 |
-| `data/auo.json` | AUO 現況、切入點評分（fit／value 為 0–100）、風險、追蹤清單 |
+| `data/company.json` | 公司現況、切入點評分（fit／value 為 0–100）、風險、追蹤清單 |
 | `data/sources.json` | 來源清單，其他檔案用 id 引用 |
 | `data/news/` | 每週情報，一期一個檔案，`index.json` 列出所有期數 |
 
@@ -50,7 +50,7 @@ python3 -m http.server 8000
 
 ```bash
 python3 scripts/new_issue.py 2026-12-07   # 建立空白檔並登記到 index.json
-# 編輯 data/news/2026-12-07.json，category 只能是「台積電」「供應鏈」「AUO」
+# 編輯 data/news/2026-12-07.json，category 只能是「台積電」「供應鏈」「公司」
 # 更新 data/meta.json 的 updated
 python3 scripts/check_data.py             # 檢查格式
 git add data && git commit -m "第 2 期情報" && git push
@@ -58,10 +58,10 @@ git add data && git commit -m "第 2 期情報" && git push
 
 ### 新增一個基地到地圖
 
-在 `data/sites.json` 加一筆，`type` 必須是 `晶圓廠`、`先進封裝` 或 `AUO 相關`；`sources` 填 `data/sources.json` 裡的 id。
+在 `data/sites.json` 加一筆，`type` 必須是 `晶圓廠`、`先進封裝` 或 `公司相關`；`sources` 填 `data/sources.json` 裡的 id。
 
 ## 注意
 
-產能數字多為媒體轉述或法人估計，非台積電官方指引；各來源互有出入時列出區間。「與 AUO 的關聯」與切入點位置為分析判斷。地圖座標為園區層級示意。
+產能數字多為媒體轉述或法人估計，非台積電官方指引；各來源互有出入時列出區間。「與公司的關聯」與切入點位置為分析判斷。地圖座標為園區層級示意。
 
-第三方元件：Leaflet 1.9.4（BSD-2-Clause，已放在 `assets/vendor/leaflet`）；底圖 © OpenStreetMap、© CARTO。
+第三方元件：Leaflet 1.9.4（BSD-2-Clause，已放在 `assets/vendor/leaflet`）；底圖 © OpenStreetMap contributors。

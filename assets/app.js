@@ -2,10 +2,10 @@
 (() => {
   'use strict';
 
-  const TYPE_COLOR = { '晶圓廠': 'var(--s1)', '先進封裝': 'var(--s3)', 'AUO 相關': 'var(--s2)' };
-  const TYPE_ORDER = ['晶圓廠', '先進封裝', 'AUO 相關'];
+  const TYPE_COLOR = { '晶圓廠': 'var(--s1)', '先進封裝': 'var(--s3)', '公司相關': 'var(--s2)' };
+  const TYPE_ORDER = ['晶圓廠', '先進封裝', '公司相關'];
   const REL_ORDER = { '直接競爭': 0, '高': 1, '中': 2, '低': 3 };
-  const NEWS_CATS = ['台積電', '供應鏈', 'AUO'];
+  const NEWS_CATS = ['台積電', '供應鏈', '公司'];
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -13,6 +13,12 @@
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 無痕模式等情況忽略 */ } },
+  };
+  // 來源若標為 private 或沒有網址，只顯示標題、不放連結
+  const srcLink = (src, short) => {
+    if (!src) return '';
+    const t = esc(short ? src.title.split('：')[0] : src.title);
+    return src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${t}</a>` : `<span>${t}</span>`;
   };
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -50,7 +56,7 @@
   }
 
   /* ---------- Router ---------- */
-  const views = ['overview', 'map', 'packaging', 'supply', 'auo', 'news', 'sources'];
+  const views = ['overview', 'map', 'packaging', 'supply', 'company', 'news', 'sources'];
   const onShow = {};
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'overview').split('/');
@@ -92,11 +98,11 @@
       const dark = document.documentElement.dataset.theme
         ? document.documentElement.dataset.theme === 'dark'
         : matchMedia('(prefers-color-scheme: dark)').matches;
-      return `https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`;
+      return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
     };
 
     function popupHtml(s) {
-      const src = (s.sources || []).map((id) => sources[id] ? `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].title.split('：')[0])}</a>` : '').filter(Boolean).join('、');
+      const src = (s.sources || []).map((id) => srcLink(sources[id], true)).filter(Boolean).join('、');
       return `<h4>${esc(s.name)}</h4>
         <div class="muted small">${esc(s.company)} · ${esc(s.country)} · ${esc(s.type)}</div>
         <div><b>製程／技術：</b>${esc(s.nodes.join('、'))}</div>
@@ -111,8 +117,8 @@
       if (typeof L === 'undefined') { $('#map').innerHTML = '<div class="empty">地圖元件載入失敗，請檢查網路連線。</div>'; return; }
       map = L.map('map', { worldCopyJump: true, scrollWheelZoom: false }).setView([28, 60], 2);
       tiles = L.tileLayer(tileUrl(), {
-        maxZoom: 18, subdomains: 'abcd',
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        maxZoom: 18, className: 'base-tiles',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
       map.on('click', () => map.scrollWheelZoom.enable());
       sites.forEach((s) => {
@@ -290,12 +296,12 @@
     draw();
   }
 
-  /* ---------- AUO ---------- */
-  function renderAUO(a, sources) {
+  /* ---------- 公司 ---------- */
+  function renderCompany(a, sources) {
     const W = 640, H = 460, L0 = 56, R = 620, T = 20, B = 400;
     const mx = (L0 + R) / 2, my = (T + B) / 2;
     const px = (v) => L0 + (v / 100) * (R - L0), py = (v) => B - (v / 100) * (B - T);
-    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="AUO 切入點評估矩陣">
+    let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="公司切入點評估矩陣">
       <rect x="${mx}" y="${T}" width="${R - mx}" height="${my - T}" fill="var(--tint)"/>
       <line class="gridline" x1="${mx}" x2="${mx}" y1="${T}" y2="${B}"/><line class="gridline" x1="${L0}" x2="${R}" y1="${my}" y2="${my}"/>
       <rect x="${L0}" y="${T}" width="${R - L0}" height="${B - T}" fill="none" class="axis" stroke="var(--axis)"/>
@@ -303,7 +309,7 @@
       <text x="${L0 + 10}" y="${T + 20}" font-weight="600">需合作補足能力</text>
       <text x="${R - 10}" y="${B - 10}" text-anchor="end" font-weight="600">可快速變現</text>
       <text x="${L0 + 10}" y="${B - 10}" font-weight="600">不建議主攻</text>
-      <text x="${mx}" y="${B + 30}" text-anchor="middle">與 AUO 現有技術、廠房的契合度（低 → 高）</text>
+      <text x="${mx}" y="${B + 30}" text-anchor="middle">與公司現有技術、廠房的契合度（低 → 高）</text>
       <text transform="translate(${L0 - 22} ${my}) rotate(-90)" text-anchor="middle">市場規模與戰略價值（低 → 高）</text>`;
     a.entryPoints.forEach((e) => {
       const x = px(e.fit), y = py(e.value), left = e.fit > 55;
@@ -320,19 +326,19 @@
       $('#entry-detail').innerHTML = `<h3>${esc(e.name)} ${e.priority ? '<span class="badge hi">建議優先</span>' : ''}</h3>
         <dl>
           <div><dt>預估營收貢獻時間</dt><dd>${esc(e.timing)}</dd></div>
-          <div><dt>AUO 的優勢</dt><dd>${esc(e.advantage)}</dd></div>
+          <div><dt>公司的優勢</dt><dd>${esc(e.advantage)}</dd></div>
           <div><dt>主要障礙</dt><dd>${esc(e.barrier)}</dd></div>
           <div><dt>競爭者</dt><dd>${esc(e.competitors)}</dd></div>
           <div><dt>評分（分析判斷）</dt><dd>契合度 ${e.fit} · 價值 ${e.value}</dd></div>
         </dl>
-        <p class="small muted" style="margin:12px 0 0">其他候選：${a.entryPoints.filter((x) => x.id !== e.id).map((x) => `<a href="#auo/${x.id}">${esc(x.name)}</a>`).join('、')}</p>`;
+        <p class="small muted" style="margin:12px 0 0">其他候選：${a.entryPoints.filter((x) => x.id !== e.id).map((x) => `<a href="#company/${x.id}">${esc(x.name)}</a>`).join('、')}</p>`;
     }
-    $('#matrix').addEventListener('click', (ev) => { const g = ev.target.closest('.pt'); if (g) location.hash = 'auo/' + g.dataset.id; });
-    $('#matrix').addEventListener('keydown', (ev) => { const g = ev.target.closest('.pt'); if (g && ev.key === 'Enter') location.hash = 'auo/' + g.dataset.id; });
-    onShow.auo = (arg) => show(arg);
+    $('#matrix').addEventListener('click', (ev) => { const g = ev.target.closest('.pt'); if (g) location.hash = 'company/' + g.dataset.id; });
+    $('#matrix').addEventListener('keydown', (ev) => { const g = ev.target.closest('.pt'); if (g && ev.key === 'Enter') location.hash = 'company/' + g.dataset.id; });
+    onShow.company = (arg) => show(arg);
     show();
 
-    const srcLinks = (ids) => ids.map((id) => sources[id] ? `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].title.split('：')[0])}</a>` : '').filter(Boolean).join('、');
+    const srcLinks = (ids) => ids.map((id) => srcLink(sources[id], true)).filter(Boolean).join('、');
     $('#status-table tbody').innerHTML = a.status.map((s) => `<tr><td><b>${esc(s.item)}</b></td><td>${esc(s.detail)}</td><td class="small">${srcLinks(s.sources)}</td></tr>`).join('');
     $('#positioning').textContent = a.positioning;
     $('#vs-innolux').textContent = a.vsInnolux;
@@ -372,7 +378,7 @@
         <div class="card summary-card"><h2>第 ${is.issue} 期｜${esc(is.date)}</h2><p style="margin:6px 0 0">${esc(is.headline)}</p></div>
         ${groups.map((g) => `<div class="card" style="margin-top:14px"><h3>${esc(g.c)}</h3>${g.items.map(itemHtml).join('')}</div>`).join('')}
         ${is.unverified?.length ? `<div class="card" style="margin-top:14px"><h3>待查證</h3><ul class="plain small">${is.unverified.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}
-        <div class="card" style="margin-top:14px"><h3>對 AUO 切入點的意涵</h3><ol class="impl">${is.implications.map((m) => `<li><b>${esc(m.title)}</b>：${esc(m.body)}</li>`).join('')}</ol></div>
+        <div class="card" style="margin-top:14px"><h3>對公司切入點的意涵</h3><ol class="impl">${is.implications.map((m) => `<li><b>${esc(m.title)}</b>：${esc(m.body)}</li>`).join('')}</ol></div>
         <div class="card" style="margin-top:14px"><h3>下期追蹤</h3><ul class="plain">${is.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
     }
     $('#issue-nav').addEventListener('click', (e) => {
@@ -399,23 +405,23 @@
     const tiers = {};
     Object.values(sources).forEach((s) => (tiers[s.tier] ||= []).push(s));
     $('#source-list').innerHTML = Object.entries(tiers).map(([t, list]) => `<div class="card" style="margin-bottom:14px"><h3>${esc(t)}</h3><ul class="plain">
-      ${list.sort((a, b) => b.date.localeCompare(a.date)).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted small">${esc(s.date)}</span></li>`).join('')}</ul></div>`).join('');
+      ${list.sort((a, b) => b.date.localeCompare(a.date)).map((s) => `<li>${srcLink(s)} <span class="muted small">${esc(s.date)}</span></li>`).join('')}</ul></div>`).join('');
   }
 
   /* ---------- Boot ---------- */
   async function boot() {
     initTheme();
     try {
-      const [meta, sites, packaging, supply, auo, sources, newsIdx] = await Promise.all([
+      const [meta, sites, packaging, supply, company, sources, newsIdx] = await Promise.all([
         getJSON('data/meta.json'), getJSON('data/sites.json'), getJSON('data/packaging.json'),
-        getJSON('data/supply-chain.json'), getJSON('data/auo.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'),
+        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'),
       ]);
       const issues = await Promise.all(newsIdx.issues.map((d) => getJSON(`data/news/${d}.json`)));
       renderOverview(meta);
       initMap(sites, sources);
       renderPackaging(packaging);
       renderSupply(supply);
-      renderAUO(auo, sources);
+      renderCompany(company, sources);
       renderNews(issues);
       renderSources(sources);
     } catch (err) {
