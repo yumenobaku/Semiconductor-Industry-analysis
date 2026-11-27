@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""建立新一期每週情報的空白檔，並登記到 data/news/index.json。
+"""建立新一期每日情報的空白檔，並登記到 data/news/index.json。
 
 用法：python3 scripts/new_issue.py 2026-12-07
 之後打開 data/news/2026-12-07.json 填內容，並記得更新 data/meta.json 的 updated。

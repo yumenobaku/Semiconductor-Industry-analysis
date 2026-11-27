@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""檢查 data/ 底下的 JSON 是否格式正確、每週情報是否齊全。部署前自動執行。"""
+"""檢查 data/ 底下的 JSON 是否格式正確、每日情報是否齊全。部署前自動執行。"""
 import json, pathlib, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent / "data"

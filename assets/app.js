@@ -357,7 +357,7 @@
     $('#cat-chips').innerHTML = NEWS_CATS.map((c) => `<button class="chip" aria-pressed="true" data-cat="${c}">${c}</button>`).join(' ');
 
     const itemHtml = (it) => `<div class="news-item"><div class="d">${esc(it.date)}</div><div>
-      <div><a href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b></a><span class="badge cat">${esc(it.category)}</span></div>
+      <div>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b></a>` : `<b>${esc(it.title)}</b>`}<span class="badge cat">${esc(it.category)}</span></div>
       <div class="small">${esc(it.summary)}</div></div></div>`;
 
     function nav() {
@@ -378,8 +378,8 @@
         <div class="card summary-card"><h2>第 ${is.issue} 期｜${esc(is.date)}</h2><p style="margin:6px 0 0">${esc(is.headline)}</p></div>
         ${groups.map((g) => `<div class="card" style="margin-top:14px"><h3>${esc(g.c)}</h3>${g.items.map(itemHtml).join('')}</div>`).join('')}
         ${is.unverified?.length ? `<div class="card" style="margin-top:14px"><h3>待查證</h3><ul class="plain small">${is.unverified.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}
-        <div class="card" style="margin-top:14px"><h3>對公司切入點的意涵</h3><ol class="impl">${is.implications.map((m) => `<li><b>${esc(m.title)}</b>：${esc(m.body)}</li>`).join('')}</ol></div>
-        <div class="card" style="margin-top:14px"><h3>下期追蹤</h3><ul class="plain">${is.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+        ${is.implications?.length ? `<div class="card" style="margin-top:14px"><h3>對公司切入點的意涵</h3><ol class="impl">${is.implications.map((m) => `<li><b>${esc(m.title)}</b>：${esc(m.body)}</li>`).join("")}</ol></div>` : ""}
+        ${is.next?.length ? `<div class="card" style="margin-top:14px"><h3>下期追蹤</h3><ul class="plain">${is.next.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}`;
     }
     $('#issue-nav').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
