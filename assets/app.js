@@ -56,7 +56,7 @@
   }
 
   /* ---------- Router ---------- */
-  const views = ['overview', 'map', 'packaging', 'supply', 'company', 'news', 'sources'];
+  const views = ['overview', 'map', 'packaging', 'supply', 'chain', 'company', 'news', 'sources'];
   const onShow = {};
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'overview').split('/');
@@ -400,6 +400,54 @@
       ${latest.items.slice(0, 4).map(itemHtml).join('')}<p style="margin:10px 0 0"><a href="#news/${latest.date}">閱讀完整一期 →</a></p>` : '<div class="empty">尚無期數</div>';
   }
 
+  /* ---------- Value chain ---------- */
+  function renderChain(vc, company) {
+    const eps = Object.fromEntries(company.entryPoints.map((e) => [e.id, e]));
+    const segs = vc.stages.flatMap((st) => st.segments.map((sg) => ({ ...sg, stage: st.name })));
+    const tag = (id) => { const l = vc.entryLevels[id]; return l ? `<span class="tag-entry ${l.level}">切入 ${l.level}</span>` : ''; };
+    $('#chain').innerHTML = vc.stages.map((st) => `<div class="stage">
+      <div class="stage-head"><b>${esc(st.name)}</b><span>${esc(st.desc)}</span></div>
+      ${st.segments.map((sg) => `<button class="seg${sg.entry ? ' entry' : ''}" data-id="${sg.id}">
+        <div class="h">${esc(sg.name)}${sg.entry ? tag(sg.entry) : ''}</div>
+        <div class="its">${sg.items.map((i) => `<span>${esc(i)}</span>`).join('')}</div></button>`).join('')}
+    </div>`).join('');
+    $('#chain-note').textContent = vc.note;
+    const coList = (arr) => arr.length
+      ? `<div class="co">${arr.map((c) => `<span class="${c.startsWith('公司') ? 'self' : ''}">${esc(c)}</span>`).join('')}</div>`
+      : '<p class="small muted" style="margin:4px 0 10px">—</p>';
+
+    function show(id) {
+      const sg = segs.find((x) => x.id === id) || segs.find((x) => x.entry === 'gcs');
+      $$('#chain .seg').forEach((b) => b.classList.toggle('sel', b.dataset.id === sg.id));
+      const ep = sg.entry && eps[sg.entry], lv = sg.entry && vc.entryLevels[sg.entry];
+      $('#chain-detail').innerHTML = `<div class="small muted">${esc(sg.stage)}</div>
+        <h3>${esc(sg.name)} ${sg.entry ? tag(sg.entry) : ''}</h3>
+        <p style="margin:0 0 10px">${esc(sg.desc)}</p>
+        <div class="small muted">台灣代表廠商</div>${coList(sg.tw)}
+        <div class="small muted">國際代表廠商</div>${coList(sg.global)}
+        ${ep ? `<div class="entry-box"><b>公司切入機會：${esc(lv.label)}</b>
+          <dl style="margin:8px 0 0;display:grid;gap:6px" class="small">
+            <div><dt class="muted">優勢</dt><dd style="margin:0">${esc(ep.advantage)}</dd></div>
+            <div><dt class="muted">障礙</dt><dd style="margin:0">${esc(ep.barrier)}</dd></div>
+            <div><dt class="muted">預估營收貢獻</dt><dd style="margin:0">${esc(ep.timing)}</dd></div>
+          </dl>
+          <p class="small" style="margin:8px 0 0"><a href="#company/${ep.id}">在評估矩陣中查看 →</a></p></div>`
+        : '<p class="small muted" style="margin:8px 0 0">非公司主要切入環節。</p>'}`;
+    }
+    $('#chain').addEventListener('click', (e) => {
+      const b = e.target.closest('.seg'); if (!b) return;
+      show(b.dataset.id);
+      if (innerWidth <= 900) $('#chain-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#chain-only').addEventListener('click', (e) => {
+      const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+      e.currentTarget.setAttribute('aria-pressed', on);
+      $('#chain').classList.toggle('only', on);
+    });
+    onShow.chain = (arg) => show(arg);
+    show();
+  }
+
   /* ---------- Sources ---------- */
   function renderSources(sources) {
     const tiers = {};
@@ -412,9 +460,9 @@
   async function boot() {
     initTheme();
     try {
-      const [meta, sites, packaging, supply, company, sources, newsIdx] = await Promise.all([
+      const [meta, sites, packaging, supply, company, sources, newsIdx, valueChain] = await Promise.all([
         getJSON('data/meta.json'), getJSON('data/sites.json'), getJSON('data/packaging.json'),
-        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'),
+        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'), getJSON('data/value-chain.json'),
       ]);
       const issues = await Promise.all(newsIdx.issues.map((d) => getJSON(`data/news/${d}.json`)));
       renderOverview(meta);
@@ -422,6 +470,7 @@
       renderPackaging(packaging);
       renderSupply(supply);
       renderCompany(company, sources);
+      renderChain(valueChain, company);
       renderNews(issues);
       renderSources(sources);
     } catch (err) {

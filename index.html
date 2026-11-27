@@ -21,6 +21,7 @@
         <a href="#map">全球產能地圖</a>
         <a href="#packaging">先進封裝</a>
         <a href="#supply">供應鏈</a>
+        <a href="#chain">產業價值鏈</a>
         <a href="#company">公司切入點</a>
         <a href="#news">每週情報</a>
         <a href="#sources">資料來源</a>
@@ -113,6 +114,21 @@
         </table>
       </div>
       <p class="small muted">廠商名單取自天下雜誌／今周刊（2026-05-06）、經濟日報（2026-03-25）與 104 職場力（2026-03-05）。「與公司的關聯」為分析判斷。</p>
+    </section>
+
+    <!-- 產業價值鏈 -->
+    <section class="view" id="view-chain">
+      <h1>半導體產業價值鏈</h1>
+      <p class="lede">以先進封裝為主軸，把上游、中游、下游拆成 18 個環節。橘色框是公司可切入的環節，點任一格看代表廠商與切入理由。</p>
+      <div class="filters">
+        <button class="chip" id="chain-only" aria-pressed="false"><i class="sw" style="background:var(--s2)"></i>只看切入點</button>
+        <span class="legend" style="margin:0"><span><i class="lvl lvl-高"></i>高：優先投入</span><span><i class="lvl lvl-中"></i>中：需合作或可快速變現</span><span><i class="lvl lvl-低"></i>低：不建議主攻</span></span>
+      </div>
+      <div class="chain-layout">
+        <div class="chain" id="chain"></div>
+        <aside class="card chain-detail" id="chain-detail" aria-live="polite"></aside>
+      </div>
+      <p class="small muted" id="chain-note"></p>
     </section>
 
     <!-- 公司 -->

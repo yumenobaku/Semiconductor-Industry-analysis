@@ -10,6 +10,7 @@
 | 全球產能地圖 | 可縮放地圖；依類型（晶圓廠／先進封裝／公司相關）、地區、狀態篩選；搜尋；點選看產能與來源 |
 | 先進封裝 | CoWoS 月產能區間圖、客戶配置、CoPoS 進度 |
 | 供應鏈 | 可篩選、搜尋、排序的上下游廠商表 |
+| 產業價值鏈 | 上中下游 18 個環節，標出公司切入點與程度；點選看代表廠商與切入理由 |
 | 公司切入點 | 可點選的 2×2 評估矩陣、現況盤點、風險、追蹤清單（勾選狀態存在瀏覽器） |
 | 每週情報 | 期數切換、分類篩選、跨期搜尋 |
 | 資料來源 | 全部來源，依可信度分組 |
@@ -42,6 +43,7 @@ python3 -m http.server 8000
 | `data/sites.json` | 地圖上的每個基地（座標、製程、狀態、產能、來源） |
 | `data/packaging.json` | CoWoS 產能區間、客戶配置、CoPoS 進度 |
 | `data/supply-chain.json` | 供應鏈環節與廠商 |
+| `data/value-chain.json` | 產業價值鏈的環節、代表廠商、切入點對應（entry 對到 company.json 的 entryPoints id） |
 | `data/company.json` | 公司現況、切入點評分（fit／value 為 0–100）、風險、追蹤清單 |
 | `data/sources.json` | 來源清單，其他檔案用 id 引用 |
 | `data/news/` | 每週情報，一期一個檔案，`index.json` 列出所有期數 |
