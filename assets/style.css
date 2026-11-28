@@ -258,3 +258,16 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; color: var(
   .stage:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -19px; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--axis); border-bottom: 0; }
   .chain-detail { position: static; }
 }
+
+/* 人才動態 */
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quad .q { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.quad .q-now { border: 2px solid var(--s1); background: color-mix(in srgb, var(--s1) 8%, var(--surface)); }
+.quad .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.quad ul { margin: 8px 0; padding-left: 18px; font-size: 14px; }
+.quad .q-act { font-size: 13px; color: var(--text-2); }
+.waves { margin: 0; padding-left: 20px; }
+.waves li { margin-bottom: 10px; }
+.waves li b { display: block; }
+.waves li span:last-child { font-size: 14px; color: var(--text-2); }
+@media (max-width: 520px) { .quad { grid-template-columns: 1fr; } }

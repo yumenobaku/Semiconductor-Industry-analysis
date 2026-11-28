@@ -139,5 +139,29 @@
     "url": "https://vocus.cc/article/6ab0a7e7fd89780001f61d69",
     "date": "2026-09-21",
     "tier": "分析與評論（可信度較低）"
+  },
+  "wantrich-tsmc-hiring": {
+    "title": "旺得富：台積電 2026 校園徵才在台招募 8,000 人",
+    "url": "https://wantrich.chinatimes.com/news/20260307900185-420101",
+    "date": "2026-03-07",
+    "tier": "人才與招募"
+  },
+  "104-chiayi": {
+    "title": "104 職場力：台積電 22 家供應商嘉義聯合徵才",
+    "url": "https://blog.104.com.tw/tsmc-chiayi-joint-recruitment-2026/",
+    "date": "2026-08-26",
+    "tier": "人才與招募"
+  },
+  "cna-spil": {
+    "title": "中央社：矽品 197 億元購入桃園龜山廠區",
+    "url": "https://www.cna.com.tw/news/afe/202611270157.aspx",
+    "date": "2026-11-27",
+    "tier": "人才與招募"
+  },
+  "cna-panel-packaging": {
+    "title": "中央社：面板廠轉型先進封裝進展",
+    "url": "https://www.cna.com.tw/news/afe/202610040107.aspx",
+    "date": "2026-10-04",
+    "tier": "人才與招募"
   }
 }
