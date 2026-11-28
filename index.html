@@ -120,13 +120,18 @@
     <!-- 產業價值鏈 -->
     <section class="view" id="view-chain">
       <h1>半導體產業價值鏈</h1>
-      <p class="lede">以先進封裝為主軸，把上游、中游、下游拆成 18 個環節。橘色框是公司可切入的環節，點任一格看代表廠商與切入理由。</p>
+      <p class="lede">以先進封裝為主軸，把上游、中游、下游拆成 18 個環節。橘色框是公司可切入的環節，點任一格看代表廠商與切入理由；也可以切換成 3D 立體圖旋轉觀看。</p>
       <div class="filters">
+        <span class="seg-toggle" id="chain-mode" role="group" aria-label="檢視方式"><button class="chip" data-mode="2d" aria-pressed="true">平面圖</button><button class="chip" data-mode="3d" aria-pressed="false">3D 立體圖</button></span>
         <button class="chip" id="chain-only" aria-pressed="false"><i class="sw" style="background:var(--s2)"></i>只看切入點</button>
         <span class="legend" style="margin:0"><span><i class="lvl lvl-高"></i>高：優先投入</span><span><i class="lvl lvl-中"></i>中：需合作或可快速變現</span><span><i class="lvl lvl-低"></i>低：不建議主攻</span></span>
       </div>
       <div class="chain-layout">
         <div class="chain" id="chain"></div>
+        <div id="chain3d-wrap" hidden>
+          <div class="chain3d" id="chain3d" role="img" aria-label="半導體產業價值鏈 3D 立體圖：上游在下、中游在中、下游在上，方塊愈高代表公司切入程度愈高"></div>
+          <div class="chain3d-bar small muted"><span>拖曳旋轉・雙指或滾輪縮放・點方塊看說明・方塊愈高代表切入程度愈高</span><button class="chip" id="chain3d-reset">重設視角</button></div>
+        </div>
         <aside class="card chain-detail" id="chain-detail" aria-live="polite"></aside>
       </div>
       <p class="small muted" id="chain-note"></p>
@@ -206,6 +211,7 @@
 
   <div class="tooltip" id="tooltip" role="tooltip"></div>
 
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/app.js"></script>
 </body>

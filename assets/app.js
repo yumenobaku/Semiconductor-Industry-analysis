@@ -437,7 +437,8 @@
       : '<p class="small muted" style="margin:4px 0 10px">—</p>';
 
     function show(id) {
-      const sg = segs.find((x) => x.id === id) || segs.find((x) => x.entry === 'gcs');
+      const sg = segs.find((x) => x.id === id) || segs.find((x) => x.id === window.chainAPI?.current) || segs.find((x) => x.entry === 'gcs');
+      if (window.chainAPI) { window.chainAPI.current = sg.id; window.chainAPI.onSelect?.(sg.id); }
       $$('#chain .seg').forEach((b) => b.classList.toggle('sel', b.dataset.id === sg.id));
       const ep = sg.entry && eps[sg.entry], lv = sg.entry && vc.entryLevels[sg.entry];
       $('#chain-detail').innerHTML = `<div class="small muted">${esc(sg.stage)}</div>
@@ -464,8 +465,27 @@
       e.currentTarget.setAttribute('aria-pressed', on);
       $('#chain').classList.toggle('only', on);
     });
+    window.chainAPI = { vc, show, current: null, onSelect: null };
+    // 平面圖／3D 立體圖切換；3D 元件第一次切換時才載入
+    let loaded3d = false;
+    function setMode(mode) {
+      const is3d = mode === '3d';
+      $$('#chain-mode .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+      $('#chain').hidden = is3d;
+      $('#chain3d-wrap').hidden = !is3d;
+      store.set('chainMode', mode);
+      if (is3d && !loaded3d) {
+        loaded3d = true;
+        import('./chain3d.js').catch((err) => {
+          console.error(err);
+          $('#chain3d').innerHTML = '<div class="empty">這個瀏覽器無法顯示 3D 圖，請改用平面圖。</div>';
+        });
+      }
+    }
+    $('#chain-mode').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) setMode(b.dataset.mode); });
     onShow.chain = (arg) => show(arg);
     show();
+    setMode(store.get('chainMode', '2d') === '3d' ? '3d' : '2d');
   }
 
   /* ---------- Sources ---------- */
