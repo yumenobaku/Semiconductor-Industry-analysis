@@ -56,7 +56,7 @@
   }
 
   /* ---------- Router ---------- */
-  const views = ['overview', 'map', 'packaging', 'supply', 'chain', 'company', 'news', 'sources'];
+  const views = ['overview', 'map', 'packaging', 'supply', 'chain', 'company', 'talent', 'news', 'sources'];
   const onShow = {};
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'overview').split('/');
@@ -350,6 +350,26 @@
     });
   }
 
+  /* ---------- Talent ---------- */
+  function renderTalent(t, sources) {
+    $('#talent-lede').textContent = t.lede;
+    $('#talent-kpis').innerHTML = t.kpis.map((k) => `
+      <div class="card kpi"><div class="label">${esc(k.label)}</div><div class="value">${esc(k.value)}</div><div class="note">${esc(k.note)}${k.source && sources[k.source] ? ' · ' + srcLink(sources[k.source], true) : ''}</div></div>`).join('');
+    // 版面順序：上排 高重疊（盯緊、立刻跟進），下排 低重疊（觀察、借勢）
+    const order = ['watch', 'now', 'observe', 'leverage'];
+    $('#talent-quad').innerHTML = order.map((id) => {
+      const q = t.quadrants.find((x) => x.id === id);
+      return `<div class="q q-${id}"><div class="q-head"><b>${esc(q.name)}</b><span class="badge${id === 'now' ? ' hi' : ''}">${esc(q.when)}</span></div>
+        <ul>${q.examples.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><div class="q-act">行動：${esc(q.action)}</div></div>`;
+    }).join('');
+    $('#talent-table tbody').innerHTML = t.events.slice().sort((a, b) => b.date.localeCompare(a.date)).map((e) => `<tr>
+      <td class="small">${esc(e.date)}</td><td><b>${esc(e.company)}</b></td><td>${esc(e.event)}</td>
+      <td><span class="badge${e.quadrant === '立刻跟進' ? ' hi' : ''}">${esc(e.quadrant)}</span></td><td class="small">${srcLink(sources[e.source], true)}</td></tr>`).join('');
+    $('#talent-waves').innerHTML = t.waves.map((w) => `<li><span class="muted small">${esc(w.when)}</span><b>${esc(w.title)}</b><span>${esc(w.body)}</span></li>`).join('');
+    $('#talent-takeaways').innerHTML = t.takeaways.map((x) => `<li>${esc(x)}</li>`).join('');
+    $('#talent-note').textContent = t.note;
+  }
+
   /* ---------- News ---------- */
   function renderNews(issues) {
     issues.sort((a, b) => b.date.localeCompare(a.date));
@@ -460,9 +480,9 @@
   async function boot() {
     initTheme();
     try {
-      const [meta, sites, packaging, supply, company, sources, newsIdx, valueChain] = await Promise.all([
+      const [meta, sites, packaging, supply, company, sources, newsIdx, valueChain, talent] = await Promise.all([
         getJSON('data/meta.json'), getJSON('data/sites.json'), getJSON('data/packaging.json'),
-        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'), getJSON('data/value-chain.json'),
+        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'), getJSON('data/value-chain.json'), getJSON('data/talent.json'),
       ]);
       const issues = await Promise.all(newsIdx.issues.map((d) => getJSON(`data/news/${d}.json`)));
       renderOverview(meta);
@@ -471,6 +491,7 @@
       renderSupply(supply);
       renderCompany(company, sources);
       renderChain(valueChain, company);
+      renderTalent(talent, sources);
       renderNews(issues);
       renderSources(sources);
     } catch (err) {
