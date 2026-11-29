@@ -1,0 +1,34 @@
+{
+  "issue": 3,
+  "date": "2026-11-29",
+  "headline": "週末消息不多：台積電 3 奈米與 CoWoS 同時吃緊，微軟、Google 評估以 Intel EMIB 當 CoWoS 第二來源；德州設廠若拿不到稅負減免，台積電可能改加購亞利桑那土地。",
+  "items": [
+    { "date": "2026-11-28", "category": "台積電", "title": "3 奈米與 CoWoS 雙重吃緊", "url": "https://finance.technews.tw/2026/11/28/the-battle-for-ai-production-capacity-intensifies",
+      "summary": "特斯拉 AI5 先供 Optimus 機器人與 AI 資料中心，車用維持 AI4／AI4.5，約 2028 年 3 奈米產能增加後才大量上車；創意 2027 年 3 奈米配額大增仍不足，Google 與微軟優先。" },
+    { "date": "2026-11-28", "category": "台積電", "title": "德州不成就加碼亞利桑那", "url": "https://tucson.com/news/local/business/article_b6848d95-ddbb-41f0-892a-a4bdef1e6dde.html",
+      "summary": "德州 US$220 億新廠取決於 JETI 房產稅減免，若未獲准可能改在亞利桑那加購土地；規劃逾 2,000 個永久職缺；報導另稱台積電曾與 Terafab 晶片園區初步洽談（Intel 已加入）。" },
+    { "date": "2026-11-28", "category": "台積電", "title": "亞利桑那第五期就業估算", "url": "https://www.foxbusiness.com/politics/trump-break-ground-massive-arizona-chip-plant-expansion-expected-support-21000-jobs",
+      "summary": "白宮稱未來四年再增 4 萬名營建與技術工人；完工後逾 1 萬個直接、1.1 萬個間接職缺；US$2,650 億涵蓋園區 12 座設施。" },
+    { "date": "2026-11-27", "category": "台積電", "title": "ADR 收漲 3.21%", "url": "https://journalarta.com/en/2026/11/28/tsmc-stock-jumps-more-than-3-as-us-tariff-plan-spares-chips/",
+      "summary": "收 US$353.34；301 晶片豁免清單尚未定案，公眾意見 2027-01-05 截止、1 月 25 日聽證；股價仍比 10 月 5 日高點 US$485.80 低 27%。" },
+    { "date": "2026-11-28", "category": "供應鏈", "title": "微軟採 Intel EMIB，EMIB-T 基板良率約 35%", "url": "https://finance.technews.tw/2026/11/28/the-battle-for-ai-production-capacity-intensifies",
+      "summary": "微軟 11 月 18 日宣布以 Intel Foundry EMIB 封裝 Azure 自研晶片；Intel EMIB-T 基板良率上季約 35%，年底目標 50%。" },
+    { "date": "2026-11-28", "category": "供應鏈", "title": "面板級封裝可能 2027 下半年放量", "url": "https://news.nextapple.com/finance/20261128/45C8E10236F6CB92C2FC6360A3EE26EA",
+      "summary": "AMD Venice 可能於 2027 下半年採用力成 PiFO（扇出型面板級封裝）；Amazon Trainium 3 可能 2027 上半年用 EMIB-M；博通加聯發科 2027 年 CoWoS 需求估 39.3 萬片。" }
+  ],
+  "unverified": [
+    "台積電創投公司與 A14 開放設計，仍未讀到台積電原始公告。"
+  ],
+  "implications": [
+    { "title": "面板級封裝需求可能早於 CoPoS", "body": "力成 PiFO 若在 2027 下半年進入 AMD Venice，大尺寸面板封裝會比台積電 CoPoS 更早放量，公司的 510×515 mm 玻璃與 RDL 能力可同時接觸封測廠。" },
+    { "title": "基板良率是共同瓶頸", "body": "Intel EMIB-T 基板良率只有約 35%，先進封裝基板良率是各家痛點；能拿出玻璃基板良率數據的供應商較有議價空間。" }
+  ],
+  "next": [
+    "12 月 3 日黃仁勳參議院銀行委員會作證，是否牽動晶片出口管制",
+    "12 月 4 日亞利桑那第五期動土的製程與產能",
+    "德州 JETI 減稅結果，以及台積電與 Terafab 的洽談",
+    "台積電 11 月營收（約 12 月 10 日公布）",
+    "台積電創投公司與 A14 的原始公告",
+    "公司玻璃基板試產線的客戶驗證進度"
+  ]
+}
