@@ -1,0 +1,37 @@
+{
+  "issue": 5,
+  "date": "2026-12-01",
+  "headline": "外資結束連 12 日賣超、11 月 30 日轉買台積電約 NT$83 億，股價收 2,280 元；矽品 9 月底到 11 月底向東京威力買進 6 批設備共 NT$13.69 億，先進封裝擴產持續有設備進廠。",
+  "items": [
+    { "date": "2026-12-01", "category": "台積電", "title": "外資轉買台積電 83 億", "url": "https://www.ctee.com.tw/news/20261201700122-439901",
+      "summary": "外資 11/30 結束對台積電連 12 日賣超，轉買超約 NT$83 億；股價收漲 100 元至 2,280 元，市值單日增約 NT$2.59 兆；12 月 10 日除息 10 元。" },
+    { "date": "2026-12-01", "category": "台積電", "title": "ADR 收漲 3.4%", "url": "https://money.udn.com/money/story/123398/9912075",
+      "summary": "ADR 收 US$365.37，換算約 NT$2,406，較台北溢價 5.5%；費城半導體指數漲 2.7%。" },
+    { "date": "2026-12-01", "category": "台積電", "title": "大摩將台積電列入買進名單", "url": "https://udn.com/news/story/6811/9912131",
+      "summary": "分析師指多數半導體業者明年產能已售罄，2028 年供應吃緊可望舒緩，但需求仍不明朗。" },
+    { "date": "2026-11-25", "category": "台積電", "title": "12 月 4 日亞利桑那第五期動土", "url": "https://ktar.com/arizona-technology-news/donald-trump-tsmc-arizona-visit",
+      "summary": "台積電確認美國總統 12 月 4 日出席鳳凰城園區動土；美國累計承諾投資 US$2,650 億，白宮稱直接就業 1 萬、間接 1.1 萬；製程與產能未公布。" },
+    { "date": "2026-11-30", "category": "供應鏈", "title": "矽品向東京威力買進 6 批設備", "url": "https://moneydj.com/kmdj/news/newsviewer.aspx?a=af26bf9a-5f10-4b5f-a980-e9a513ebce29",
+      "summary": "2026/9/30–11/30 共 6 批營業用機器設備，總額 NT$13.69 億，平均每批約 NT$2.28 億。" },
+    { "date": "2026-12-01", "category": "供應鏈", "title": "日月光參加美銀先進封裝與光學法說", "url": "https://moneydj.com/kmdj/news/newsviewer.aspx?a=bb22c4a9-2763-473c-8cbf-63c1bd29b8fb",
+      "summary": "主題為「Advanced packaging roadmap – Optics powering the next wave of AI」，線上舉行，公告未附簡報內容。" },
+    { "date": "2026-11-30", "category": "供應鏈", "title": "紐約 High-NA EUV 研發中心首次曝光", "url": "https://www.fingerlakes1.com/2026/11/30/albany-chip-research-center-opens-after-its-first-wafer-runs/",
+      "summary": "Albany NanoTech 的 ASML EXE:5200B 完成首次曝光，認證預計數日內完成；計畫總額 US$100 億（州 10 億、產業 90 億）。" }
+  ],
+  "unverified": [
+    "彭博報導 JPMorgan 估 MATCH Act 將使 ASML 2028 年銷售少約 10%，原文無法開啟，未列入。",
+    "台積電創投公司與 A14 開放設計，仍未讀到台積電原始公告。"
+  ],
+  "implications": [
+    { "title": "矽品擴產是真的在花錢", "body": "繼買廠之後設備陸續進廠，公司在廠房交接時提出大尺寸 RDL、玻璃載板試做，是矽品能立刻用上的產能選項。" },
+    { "title": "封裝需求看到 2027 年", "body": "分析師認為多數業者明年產能已售罄、2028 年才可能舒緩，公司的玻璃基板與面板級封裝認證要趕在 2027–2028 年前完成。" }
+  ],
+  "next": [
+    "12 月 3 日黃仁勳國會作證是否牽動出口管制或封裝需求",
+    "12 月 4 日亞利桑那第五期動土的製程與產能",
+    "日月光美銀法說的光學與先進封裝內容",
+    "12 月 10 日德州學區公聽會、台積電 11 月營收與除息",
+    "公司桃園廠產線交接時程",
+    "公司玻璃基板試產線的客戶驗證進度"
+  ]
+}
