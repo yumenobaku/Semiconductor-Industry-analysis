@@ -46,7 +46,7 @@ python3 -m http.server 8000
 | `data/supply-chain.json` | 供應鏈環節與廠商 |
 | `data/value-chain.json` | 產業價值鏈的環節、代表廠商、切入點對應（entry 對到 company.json 的 entryPoints id） |
 | `data/company.json` | 公司現況、切入點評分（fit／value 為 0–100）、風險、追蹤清單 |
-| `data/skills.json` | 技能盤點的技術、技能分類與可轉移程度（新增技能請加在各組最後面，以免舊的分享連結對錯位置） |
+| `data/skills.json` | 技能盤點的技術、技能分類與可轉移程度（技能 id 請勿更改，分享連結與瀏覽器裡的勾選都靠 id 對應） |
 | `data/sources.json` | 來源清單，其他檔案用 id 引用 |
 | `data/news/` | 每日情報，一期一個檔案，`index.json` 列出所有期數 |
 

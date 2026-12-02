@@ -371,7 +371,7 @@
   }
 
   /* ---------- Skills checklist ---------- */
-  // 狀態以 skill id 存在 localStorage；分享連結把狀態壓成一串數字（依清單順序，0 未評估、1 已具備、2 需培訓、3 需招募）
+  // 狀態以 skill id 存在 localStorage；分享連結寫成「技能id.狀態」（1 已具備、2 需培訓、3 需招募），只列已勾選的
   const SK_STATES = [['have', '已具備'], ['train', '需培訓'], ['hire', '需招募']];
   const SK_LABEL = { none: '未評估', have: '已具備', train: '需培訓', hire: '需招募' };
   function renderSkills(d) {
@@ -471,7 +471,7 @@
     });
     window.addEventListener('afterprint', () => { delete document.body.dataset.print; });
     $('#sk-share').addEventListener('click', async () => {
-      const code = all.map((s) => ['none', 'have', 'train', 'hire'].indexOf(st(s.id))).join('');
+      const code = all.filter((s) => st(s.id) !== 'none').map((s) => `${s.id}.${['none', 'have', 'train', 'hire'].indexOf(st(s.id))}`).join(',') || '-';
       const i = curInfo();
       const extra = [i.unit, i.who, i.date].map((x) => encodeURIComponent(x || '')).join('~');
       const url = `${location.origin}${location.pathname}#skills/${code}~${extra}`;
@@ -504,9 +504,9 @@
     onShow.skills = (arg) => {
       if (!arg) { if (preview) setPreview(null); return; }
       const [code, ...rest] = arg.split('~');
-      if (!/^[0-3]+$/.test(code)) return;
-      const m = {};
-      all.forEach((s, i) => { const k = ['none', 'have', 'train', 'hire'][+code[i] || 0]; if (k !== 'none') m[s.id] = k; });
+      if (!/^(-|[a-z0-9-]+\.[1-3](,[a-z0-9-]+\.[1-3])*)$/.test(code)) return;
+      const m = {}, ids = new Set(all.map((s) => s.id));
+      code.split(',').forEach((x) => { const [id, n] = x.split('.'); if (ids.has(id)) m[id] = ['none', 'have', 'train', 'hire'][+n]; });
       const dec = (x) => { try { return decodeURIComponent(x || ''); } catch { return ''; } };
       setPreview({ marks: m, info: { unit: dec(rest[0]), who: dec(rest[1]), date: dec(rest[2]) } });
     };
