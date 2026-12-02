@@ -24,6 +24,7 @@
         <a href="#chain">產業價值鏈</a>
         <a href="#company">公司切入點</a>
         <a href="#talent">人才動態</a>
+        <a href="#skills">技能盤點</a>
         <a href="#news">每日情報</a>
         <a href="#sources">資料來源</a>
       </nav>
@@ -181,6 +182,39 @@
         <div class="card"><h3>產業觀察</h3><ul class="plain" id="talent-takeaways"></ul></div>
       </div>
       <p class="small muted" id="talent-note"></p>
+    </section>
+
+    <!-- 技能盤點 -->
+    <section class="view" id="view-skills">
+      <h1>先進封裝關鍵技能盤點</h1>
+      <p class="lede" id="skills-lede"></p>
+      <div class="card skills-meta">
+        <label>評估單位<input type="text" id="sk-unit" placeholder="例如：封裝研發一部" autocomplete="off"></label>
+        <label>評估人<input type="text" id="sk-who" placeholder="姓名" autocomplete="off"></label>
+        <label>評估日期<input type="date" id="sk-date"></label>
+        <div class="skills-actions">
+          <button class="btn" id="sk-csv">匯出 Excel（CSV）</button>
+          <button class="btn" id="sk-print">列印／存成 PDF</button>
+          <button class="btn" id="sk-share">複製分享連結</button>
+          <button class="btn ghost" id="sk-reset">全部清除</button>
+        </div>
+        <p class="small muted sk-hint" id="sk-hint" aria-live="polite">勾選結果只存在這台電腦的瀏覽器，不會上傳。要給別人看，請匯出、列印或複製分享連結。</p>
+      </div>
+      <div class="sk-banner" id="sk-banner" hidden></div>
+      <div class="grid kpi" id="skills-kpis"></div>
+      <div class="card">
+        <h3>各技術的能力缺口</h3>
+        <p class="small muted" style="margin:0 0 10px">每項技術相關技能的勾選分布；橘色愈長代表愈需要對外招募</p>
+        <div class="sk-gaps" id="sk-gaps"></div>
+        <div class="legend"><span><i class="sw st-have"></i>已具備</span><span><i class="sw st-train"></i>需培訓</span><span><i class="sw st-hire"></i>需招募</span><span><i class="sw st-none"></i>未評估</span></div>
+      </div>
+      <div class="filters" style="margin-top:20px">
+        <span id="sk-tech-chips"></span>
+        <select id="sk-transfer" aria-label="面板業可轉移程度"><option value="">全部可轉移程度</option><option value="高">可轉移：高</option><option value="中">可轉移：中</option><option value="低">可轉移：低</option></select>
+        <select id="sk-status" aria-label="勾選狀態"><option value="">全部狀態</option><option value="none">未評估</option><option value="have">已具備</option><option value="train">需培訓</option><option value="hire">需招募</option></select>
+      </div>
+      <div id="skills-list"></div>
+      <p class="small muted" id="skills-note"></p>
     </section>
 
     <!-- 每日情報 -->
