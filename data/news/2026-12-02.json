@@ -1,0 +1,39 @@
+{
+  "issue": 6,
+  "date": "2026-12-02",
+  "headline": "美銀點名台積電以 COUPE 與先進封裝切入共同封裝光學（CPO），交換器 CPO 已量產、GPU 旁的光引擎約 2028 年上場；費半大漲 4.71%，台積電 ADR 收 US$378.32（+3.54%），日月光 ADR 漲 6.19%。",
+  "items": [
+    { "date": "2026-12-02", "category": "台積電", "title": "美銀：台積電攻 CPO 躍長期贏家", "url": "https://money.udn.com/money/story/5607/9914232",
+      "summary": "台積電不做可插拔模組，以 COUPE 把矽光子整合進先進封裝流程，客戶含輝達、博通；交換器 CPO 已量產，GPU 旁的加速器互連光引擎約 2028 年；維持買進，目標價 NT$3,260。" },
+    { "date": "2026-12-02", "category": "台積電", "title": "台積電擴美國 AI 布局", "url": "https://www.ctee.com.tw/news/20261202700264-439901",
+      "summary": "評估約 US$226 億、逾 3,200 英畝德州 2 奈米以下新廠；2027 年 2 奈米產能估倍增以上；亞利桑那二廠 3 奈米第三季量產；外資估 2027 年營收成長逾 40%。" },
+    { "date": "2026-12-02", "category": "台積電", "title": "ADR 收漲 3.54%", "url": "https://udn.com/news/story/6811/9914483",
+      "summary": "ADR 收 US$378.32，換算約 NT$2,490，較台北收盤 2,280 元溢價 9.23%；費半漲 4.71% 至 9,883 點。" },
+    { "date": "2026-12-01", "category": "台積電", "title": "向德州申請稅負減免", "url": "https://www.kjzz.org/business/2026-12-01/tsmc-asks-texas-for-tax-incentives-to-build-semiconductor-manufacturing-campus",
+      "summary": "德州園區約 US$220 億、逾 3,200 英畝；若拿不到減免可能改在亞利桑那興建，台積電在鳳凰城北區已有約 2,000 英畝土地。" },
+    { "date": "2026-12-01", "category": "台積電", "title": "亞利桑那州長不出席 12 月 4 日動土", "url": "https://www.kjzz.org/politics/2026-12-01/gov-hobbs-says-presidential-visit-to-tsmc-highlights-arizonas-national-value",
+      "summary": "美國總統 12 月 4 日到鳳凰城廠區出席新廠動土；州長 Hobbs 因行程衝突不出席；新廠製程與產能仍未公布。" },
+    { "date": "2026-11-30", "category": "供應鏈", "title": "出口管制法案併入國防授權法修正案", "url": "https://news.tvbs.com.tw/world/4058497",
+      "summary": "Chip Security Act、AI OVERWATCH Act、MATCH Act（要求盟國停止對中國出售半導體設備）已併入參議院 NDAA 修正案；黃仁勳 12 月 3 日（台北時間 23:00）參議院銀行委員會公開聽證。" },
+    { "date": "2026-11-30", "category": "供應鏈", "title": "輝達推晶片位置驗證工具", "url": "https://news.cnyes.com/news/id/6676181",
+      "summary": "作證前要求海外雲端業者用 Fleet Intelligence 驗證晶片位置，已涵蓋逾 10 萬顆資料中心 GPU。" },
+    { "date": "2026-12-02", "category": "供應鏈", "title": "日月光 ADR 漲 6.19%", "url": "https://udn.com/news/story/6811/9914483",
+      "summary": "日月光 ADR 換算約 NT$581；12 月 1 日美銀光學與先進封裝法說的內容仍未見報導。" }
+  ],
+  "unverified": [
+    "工商時報稱台積電計畫投資 Anthropic、OpenAI 並設 US$5 億生態系投資公司，仍未讀到台積電原始公告。",
+    "德州新廠金額：工商時報寫 US$226 億，KJZZ 寫約 US$220 億。"
+  ],
+  "implications": [
+    { "title": "CPO 時程與光互連布局重疊", "body": "GPU 旁的光引擎約 2028 年上場，台積電走「矽光子整合進封裝」路線；公司的 Micro LED 光互連光引擎要在 2027 年前拿出可驗證樣品，才趕得上這個窗口。" },
+    { "title": "美國擴廠是前段，封裝仍在台灣", "body": "德州、亞利桑那新增的都是晶圓廠，CoWoS 與 CPO 封裝主力仍在台灣，公司就近供應玻璃基板與 RDL 的位置不變。" }
+  ],
+  "next": [
+    "12 月 3 日黃仁勳參議院公開聽證，以及 MATCH Act 對設備商的影響",
+    "12 月 4 日亞利桑那第五期動土的製程與產能",
+    "日月光美銀法說的光學與先進封裝內容",
+    "12 月 10 日德州學區公聽會、台積電 11 月營收與除息",
+    "公司桃園廠產線交接時程",
+    "公司玻璃基板試產線的客戶驗證進度"
+  ]
+}
