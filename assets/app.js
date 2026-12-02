@@ -370,147 +370,111 @@
     $('#talent-note').textContent = t.note;
   }
 
-  /* ---------- Skills checklist ---------- */
-  // 狀態以 skill id 存在 localStorage；分享連結寫成「技能id.狀態」（1 已具備、2 需培訓、3 需招募），只列已勾選的
-  const SK_STATES = [['have', '已具備'], ['train', '需培訓'], ['hire', '需招募']];
-  const SK_LABEL = { none: '未評估', have: '已具備', train: '需培訓', hire: '需招募' };
+  /* ---------- Allowance skills checklist ---------- */
+  // 主管勾選「願意提供津貼加碼」的技能；勾選以技能 id 存在 localStorage。
+  // 分享連結格式：#skills/<id,id,...>~部門~主管~日期（技能 id 請勿更改）
   function renderSkills(d) {
     const all = d.groups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.name })));
-    const techName = Object.fromEntries(d.techs.map((t) => [t.id, t.name]));
-    let marks = store.get('skills-marks', {});
-    let info = store.get('skills-info', {});
-    let preview = null; // 檢視別人分享的結果時，暫時不動自己的資料
-    let tech = '';
-    const cur = () => preview ? preview.marks : marks;
+    const ids = new Set(all.map((s) => s.id));
+    let picks = new Set(store.get('allowance-picks', []));
+    let info = store.get('allowance-info', {});
+    let preview = null; // 檢視別人分享的結果時唯讀，不動自己的資料
+    const cur = () => preview ? preview.picks : picks;
     const curInfo = () => preview ? preview.info : info;
-    const st = (id) => cur()[id] || 'none';
+    const save = () => store.set('allowance-picks', [...picks]);
+    const job104 = (kw) => `https://www.104.com.tw/jobs/search/?keyword=${encodeURIComponent(kw)}`;
 
     $('#skills-lede').textContent = d.lede;
-    $('#skills-note').textContent = d.note + ' ' + d.transferNote;
-    $('#sk-tech-chips').innerHTML = `<button class="chip" data-t="" aria-pressed="true">全部技術</button>` +
-      d.techs.map((t) => `<button class="chip" data-t="${t.id}" aria-pressed="false" title="${esc(t.desc)}">${esc(t.name)}</button>`).join('');
+    $('#skills-note').textContent = d.note;
 
     const fields = { unit: '#sk-unit', who: '#sk-who', date: '#sk-date' };
     function fillInfo() {
       Object.entries(fields).forEach(([k, sel]) => { $(sel).value = curInfo()[k] || ''; $(sel).disabled = !!preview; });
     }
-    Object.entries(fields).forEach(([k, sel]) => $(sel).addEventListener('input', (e) => { info[k] = e.target.value; store.set('skills-info', info); }));
+    Object.entries(fields).forEach(([k, sel]) => $(sel).addEventListener('input', (e) => { info[k] = e.target.value; store.set('allowance-info', info); }));
 
-    function summary() {
-      const n = { none: 0, have: 0, train: 0, hire: 0 };
-      all.forEach((s) => n[st(s.id)]++);
-      $('#skills-kpis').innerHTML = [
-        ['已評估', `${all.length - n.none} / ${all.length}`, '項技能'],
-        ['已具備', n.have, '團隊現有能力'],
-        ['需培訓', n.train, '內部人員可補強'],
-        ['需招募', n.hire, '要對外找人或合作'],
-      ].map(([l, v, note]) => `<div class="card kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${note}</div></div>`).join('');
-      $('#sk-gaps').innerHTML = d.techs.map((t) => {
-        const rel = all.filter((s) => s.techs.includes(t.id));
-        const c = { have: 0, train: 0, hire: 0, none: 0 };
-        rel.forEach((s) => c[st(s.id)]++);
-        const seg = (k) => c[k] ? `<i class="st-${k}" style="flex:${c[k]}" title="${SK_LABEL[k]} ${c[k]} 項"></i>` : '';
-        return `<div class="gap-row"><span class="gap-name">${esc(t.name)}</span><span class="gap-bar">${seg('have')}${seg('train')}${seg('hire')}${seg('none')}</span>
-          <span class="gap-num small muted">需招募 ${c.hire}・需培訓 ${c.train}／${rel.length} 項</span></div>`;
+    function draw() {
+      const p = cur();
+      $('#sk-count').innerHTML = `已勾選 <b>${p.size}</b> / ${all.length} 項` +
+        (p.size ? `：${all.filter((s) => p.has(s.id)).map((s) => esc(s.name)).join('、')}` : '');
+      $('#skills-list').innerHTML = d.groups.map((g, gi) => {
+        const n = g.skills.filter((s) => p.has(s.id)).length;
+        return `<div class="card sk-group ${n ? '' : 'none-picked'}"><h3>${esc(g.name)}
+          <span class="sk-group-tools small"><span class="muted">${n} / ${g.skills.length}</span>
+          ${preview ? '' : `<button class="link-btn" data-all="${gi}">${n === g.skills.length ? '取消全選' : '全選本類'}</button>`}</span></h3>
+          ${g.skills.map((s) => `<label class="sk-row ${p.has(s.id) ? 'on' : 'off'}">
+            <input type="checkbox" data-id="${s.id}" ${p.has(s.id) ? 'checked' : ''} ${preview ? 'disabled' : ''}>
+            <span class="sk-info"><b>${esc(s.name)}</b><span class="small muted">${esc(s.desc)}</span></span>
+            <a class="sk-104 small" href="${job104(s.kw)}" target="_blank" rel="noopener" title="在 104 搜尋：${esc(s.kw)}">104 職缺 ↗</a>
+          </label>`).join('')}</div>`;
       }).join('');
     }
 
-    function list() {
-      const tf = $('#sk-transfer').value, sf = $('#sk-status').value;
-      const vis = (s) => (!tech || s.techs.includes(tech)) && (!tf || s.transfer === tf) && (!sf || st(s.id) === sf);
-      const html = d.groups.map((g) => {
-        const rows = g.skills.filter(vis);
-        if (!rows.length) return '';
-        return `<div class="card sk-group"><h3>${esc(g.name)}<span class="muted small">${rows.length} 項</span></h3>${rows.map((s) => `
-          <div class="sk-row st-row-${st(s.id)}" data-id="${s.id}">
-            <div class="sk-info"><b>${esc(s.name)}</b><span class="badge tr-${s.transfer}" title="面板業可轉移程度">可轉移 ${s.transfer}</span>
-              <div class="small muted">${esc(s.desc)}</div>
-              <div class="sk-tags">${s.techs.map((t) => `<span>${esc(techName[t])}</span>`).join('')}</div></div>
-            <div class="sk-pick" role="radiogroup" aria-label="${esc(s.name)} 現況">${SK_STATES.map(([k, l]) =>
-              `<button class="pick pick-${k}" data-k="${k}" role="radio" aria-checked="${st(s.id) === k}" ${preview ? 'disabled' : ''}>${l}</button>`).join('')}
-              <span class="print-only">${SK_LABEL[st(s.id)]}</span></div>
-          </div>`).join('')}</div>`;
-      }).join('');
-      $('#skills-list').innerHTML = html || '<div class="card empty">沒有符合條件的技能</div>';
-    }
-    const redraw = () => { summary(); list(); };
-
-    $('#sk-tech-chips').addEventListener('click', (e) => {
-      const b = e.target.closest('.chip'); if (!b) return;
-      tech = b.dataset.t;
-      $$('#sk-tech-chips .chip').forEach((c) => c.setAttribute('aria-pressed', c === b));
-      list();
+    $('#skills-list').addEventListener('change', (e) => {
+      const id = e.target.dataset.id; if (!id || preview) return;
+      e.target.checked ? picks.add(id) : picks.delete(id); save(); draw();
     });
-    $('#sk-transfer').addEventListener('change', list);
-    $('#sk-status').addEventListener('change', list);
     $('#skills-list').addEventListener('click', (e) => {
-      const b = e.target.closest('.pick'); if (!b || preview) return;
-      const id = b.closest('.sk-row').dataset.id;
-      if (marks[id] === b.dataset.k) delete marks[id]; else marks[id] = b.dataset.k; // 再按一次取消
-      store.set('skills-marks', marks);
-      redraw();
+      const b = e.target.closest('[data-all]'); if (!b || preview) return;
+      const g = d.groups[+b.dataset.all], every = g.skills.every((s) => picks.has(s.id));
+      g.skills.forEach((s) => every ? picks.delete(s.id) : picks.add(s.id)); save(); draw();
     });
 
     const hint = (msg) => { $('#sk-hint').textContent = msg; };
     $('#sk-csv').addEventListener('click', () => {
       const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const i = curInfo();
-      const lines = [['評估單位', i.unit], ['評估人', i.who], ['評估日期', i.date], [],
-        ['類別', '技能', '說明', '相關技術', '面板業可轉移程度', '現況']];
-      all.forEach((s) => lines.push([s.group, s.name, s.desc, s.techs.map((t) => techName[t]).join('、'), s.transfer, SK_LABEL[st(s.id)]]));
+      const i = curInfo(), p = cur();
+      if (!p.size) { hint('還沒有勾選任何技能。'); return; }
+      const lines = [['部門', i.unit], ['主管', i.who], ['日期', i.date], ['勾選數', `${p.size} / ${all.length}`], [],
+        ['大類', '技能', '說明', '104 職缺搜尋']];
+      all.filter((s) => p.has(s.id)).forEach((s) => lines.push([s.group, s.name, s.desc, job104(s.kw)]));
       const blob = new Blob(['﻿' + lines.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = `packaging-skills_${curInfo().date || new Date().toISOString().slice(0, 10)}.csv`; // 用英文檔名，避免部分瀏覽器把中文檔名存成 download
+      a.href = URL.createObjectURL(blob);
+      a.download = `allowance-skills_${i.date || new Date().toISOString().slice(0, 10)}.csv`; // 英文檔名，避免部分瀏覽器把中文檔名存成 download
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      hint('已下載 CSV，可直接用 Excel 開啟。');
+      hint('已下載勾選的技能，可直接用 Excel 開啟。');
     });
-    $('#sk-print').addEventListener('click', () => {
-      document.body.dataset.print = 'skills';
-      window.print();
-    });
+    $('#sk-print').addEventListener('click', () => { document.body.dataset.print = 'skills'; window.print(); });
     window.addEventListener('afterprint', () => { delete document.body.dataset.print; });
     $('#sk-share').addEventListener('click', async () => {
-      const code = all.filter((s) => st(s.id) !== 'none').map((s) => `${s.id}.${['none', 'have', 'train', 'hire'].indexOf(st(s.id))}`).join(',') || '-';
       const i = curInfo();
-      const extra = [i.unit, i.who, i.date].map((x) => encodeURIComponent(x || '')).join('~');
-      const url = `${location.origin}${location.pathname}#skills/${code}~${extra}`;
-      try { await navigator.clipboard.writeText(url); hint('已複製分享連結。對方打開後只會看到你的勾選結果，不會改到他自己的清單。'); }
+      const tail = [i.unit, i.who, i.date].map((x) => encodeURIComponent(x || '')).join('~');
+      const url = `${location.origin}${location.pathname}#skills/${[...cur()].join(',') || '-'}~${tail}`;
+      try { await navigator.clipboard.writeText(url); hint('已複製分享連結，貼到 Email 或 LINE 傳出即可。對方打開只會看到你的勾選，不會改到他自己的。'); }
       catch { hint('無法自動複製，請手動複製這個連結：' + url); }
     });
     $('#sk-reset').addEventListener('click', (e) => {
       const b = e.currentTarget;
       if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = '再按一次確認清除'; setTimeout(() => { b.dataset.confirm = ''; b.textContent = '全部清除'; }, 4000); return; }
       b.dataset.confirm = ''; b.textContent = '全部清除';
-      marks = {}; store.set('skills-marks', marks); redraw(); hint('已清除所有勾選。');
+      picks = new Set(); save(); draw(); hint('已清除所有勾選。');
     });
 
     function setPreview(p) {
       preview = p;
-      const bn = $('#sk-banner');
       if (p) {
         const who = [p.info.unit, p.info.who].filter(Boolean).join('・') || '別人';
-        bn.innerHTML = `<b>正在檢視 ${esc(who)} 分享的勾選結果</b>（唯讀）<button class="btn" data-a="apply">套用到我的清單</button><button class="btn ghost" data-a="close">回到我的清單</button>`;
+        $('#sk-banner').innerHTML = `<b>正在檢視 ${esc(who)} 分享的勾選結果</b>（唯讀，可匯出或列印）<button class="btn" data-a="apply">套用到我的清單</button><button class="btn ghost" data-a="close">回到我的清單</button>`;
       }
-      bn.hidden = !p;
-      fillInfo(); redraw();
+      $('#sk-banner').hidden = !p;
+      fillInfo(); draw();
     }
     $('#sk-banner').addEventListener('click', (e) => {
       const a = e.target.closest('button')?.dataset.a; if (!a) return;
-      if (a === 'apply') { marks = { ...preview.marks }; info = { ...preview.info }; store.set('skills-marks', marks); store.set('skills-info', info); hint('已套用到你的清單。'); }
+      if (a === 'apply') { picks = new Set(preview.picks); info = { ...preview.info }; save(); store.set('allowance-info', info); hint('已套用到你的清單。'); }
       history.replaceState(null, '', '#skills');
       setPreview(null);
     });
     onShow.skills = (arg) => {
       if (!arg) { if (preview) setPreview(null); return; }
       const [code, ...rest] = arg.split('~');
-      if (!/^(-|[a-z0-9-]+\.[1-3](,[a-z0-9-]+\.[1-3])*)$/.test(code)) return;
-      const m = {}, ids = new Set(all.map((s) => s.id));
-      code.split(',').forEach((x) => { const [id, n] = x.split('.'); if (ids.has(id)) m[id] = ['none', 'have', 'train', 'hire'][+n]; });
+      if (!/^(-|[a-z0-9-]+(,[a-z0-9-]+)*)$/.test(code)) return;
       const dec = (x) => { try { return decodeURIComponent(x || ''); } catch { return ''; } };
-      setPreview({ marks: m, info: { unit: dec(rest[0]), who: dec(rest[1]), date: dec(rest[2]) } });
+      setPreview({ picks: new Set(code.split(',').filter((id) => ids.has(id))), info: { unit: dec(rest[0]), who: dec(rest[1]), date: dec(rest[2]) } });
     };
-    fillInfo(); redraw();
+    fillInfo(); draw();
   }
 
   /* ---------- News ---------- */
