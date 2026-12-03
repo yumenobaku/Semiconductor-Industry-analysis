@@ -1,585 +1,437 @@
 {
-  "lede": "請主管從 38 項先進封裝關鍵技能中，勾選「願意提供津貼加碼」的技能。技能分成 7 大類，每項都附 104 人力銀行的相關職缺搜尋，方便對照市場行情。勾選完可匯出 Excel 或列印。",
-  "techs": [
+ "lede": "請主管從 66 項先進封裝關鍵技能中，勾選「願意提供津貼加碼」的技能。技能分成 7 大類，每項都附 104 人力銀行的相關職缺搜尋；清單沒有的技能，可在各大類最下方自行新增。勾選完可匯出 Excel 或列印。",
+ "groups": [
+  {
+   "name": "製程技術",
+   "skills": [
     {
-      "id": "cowos",
-      "name": "CoWoS",
-      "desc": "矽中介層 2.5D 封裝（含 CoWoS-S／R／L），AI 晶片主流"
+     "id": "rdl-litho",
+     "name": "RDL 黃光微影",
+     "desc": "重佈線層的曝光與顯影",
+     "kw": "RDL 黃光"
     },
     {
-      "id": "soic",
-      "name": "SoIC",
-      "desc": "晶片直接堆疊的 3D 整合"
+     "id": "panel-expo",
+     "name": "面板級曝光",
+     "desc": "在方形面板上做大面積曝光",
+     "kw": "面板級封裝 曝光"
     },
     {
-      "id": "info",
-      "name": "InFO",
-      "desc": "整合型扇出封裝，無載板"
+     "id": "cu-plating",
+     "name": "電鍍銅",
+     "desc": "重佈線與銅柱的電鍍",
+     "kw": "電鍍 封裝"
     },
     {
-      "id": "plp",
-      "name": "FOPLP／CoPoS",
-      "desc": "方形面板級封裝，面板業最相關"
+     "id": "pvd",
+     "name": "PVD 濺鍍",
+     "desc": "種子層與阻障層的濺鍍",
+     "kw": "PVD 濺鍍"
     },
     {
-      "id": "hb",
-      "name": "混合鍵合",
-      "desc": "銅對銅直接鍵合，取代微凸塊"
+     "id": "cvd",
+     "name": "CVD 沉積",
+     "desc": "介電層的化學氣相沉積",
+     "kw": "CVD 製程"
     },
     {
-      "id": "glass",
-      "name": "玻璃基板／TGV",
-      "desc": "玻璃核心載板與玻璃穿孔"
+     "id": "dry-etch",
+     "name": "乾蝕刻",
+     "desc": "電漿蝕刻開孔與圖形轉移",
+     "kw": "乾蝕刻"
     },
     {
-      "id": "cpo",
-      "name": "CPO／矽光子",
-      "desc": "光電共封裝，以光取代銅線傳輸"
+     "id": "wet-etch",
+     "name": "濕蝕刻",
+     "desc": "化學藥液蝕刻與種子層移除",
+     "kw": "濕蝕刻"
     },
     {
-      "id": "mled",
-      "name": "Micro LED 光互連",
-      "desc": "以 Micro LED 做短距離光通訊"
+     "id": "wafer-clean",
+     "name": "晶圓清洗",
+     "desc": "製程前後的表面潔淨處理",
+     "kw": "晶圓清洗"
+    },
+    {
+     "id": "tsv",
+     "name": "TSV 矽穿孔",
+     "desc": "在矽晶圓上做垂直導通孔",
+     "kw": "TSV"
+    },
+    {
+     "id": "tgv",
+     "name": "TGV 玻璃穿孔",
+     "desc": "在玻璃上做垂直導通孔",
+     "kw": "TGV 玻璃"
+    },
+    {
+     "id": "cmp",
+     "name": "化學機械研磨（CMP）",
+     "desc": "表面平坦化",
+     "kw": "CMP"
+    },
+    {
+     "id": "thinning",
+     "name": "晶圓薄化",
+     "desc": "背面研磨把晶圓磨薄",
+     "kw": "晶圓 研磨 薄化"
+    },
+    {
+     "id": "hybrid-bond",
+     "name": "混合鍵合",
+     "desc": "銅對銅直接鍵合",
+     "kw": "Hybrid Bonding"
+    },
+    {
+     "id": "tcb",
+     "name": "熱壓鍵合（TCB）",
+     "desc": "加熱加壓接合晶片",
+     "kw": "TCB 熱壓"
+    },
+    {
+     "id": "bump",
+     "name": "微凸塊製作",
+     "desc": "細間距凸塊的製作",
+     "kw": "Bump 凸塊"
+    },
+    {
+     "id": "die-bond",
+     "name": "黏晶（晶片取放）",
+     "desc": "高精度把晶片放到晶圓或面板上",
+     "kw": "Die Bond 黏晶"
+    },
+    {
+     "id": "molding",
+     "name": "模封",
+     "desc": "用封裝膠把晶片包覆起來",
+     "kw": "Molding 封裝"
+    },
+    {
+     "id": "underfill",
+     "name": "底部填充",
+     "desc": "在晶片下方填膠補強",
+     "kw": "Underfill"
+    },
+    {
+     "id": "temp-bond",
+     "name": "暫時鍵合",
+     "desc": "把薄片暫時貼在載板上",
+     "kw": "暫時鍵合"
+    },
+    {
+     "id": "debond",
+     "name": "解鍵合",
+     "desc": "把薄片從載板上取下",
+     "kw": "Debond"
+    },
+    {
+     "id": "laser-cut",
+     "name": "雷射切割",
+     "desc": "用雷射切割晶圓或玻璃",
+     "kw": "雷射切割"
+    },
+    {
+     "id": "laser-drill",
+     "name": "雷射鑽孔",
+     "desc": "用雷射鑽出微孔",
+     "kw": "雷射鑽孔"
     }
-  ],
-  "transferNote": "「面板業可轉移程度」是分析判斷：高＝面板廠既有人才稍加訓練即可上手；中＝原理相通但需補半導體經驗；低＝面板業少有，多半要對外招募或合作。",
-  "groups": [
+   ]
+  },
+  {
+   "name": "材料與基板",
+   "skills": [
     {
-      "name": "製程技術",
-      "skills": [
-        {
-          "id": "rdl-litho",
-          "name": "細線路 RDL 黃光微影",
-          "desc": "線寬／線距 2 微米以下的重佈線層曝光、顯影與光阻製程",
-          "techs": [
-            "cowos",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "高",
-          "kw": "RDL 黃光"
-        },
-        {
-          "id": "panel-align",
-          "name": "大面積曝光與面板級對位",
-          "desc": "步進機或雷射直寫在方形面板上的拼接、對位與翹曲補償",
-          "techs": [
-            "plp",
-            "glass"
-          ],
-          "transfer": "高",
-          "kw": "面板級封裝 曝光"
-        },
-        {
-          "id": "plating",
-          "name": "電鍍銅",
-          "desc": "RDL、銅柱、TSV／TGV 填孔的電鍍配方與均勻性控制",
-          "techs": [
-            "cowos",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "中",
-          "kw": "電鍍 封裝"
-        },
-        {
-          "id": "thin-film",
-          "name": "PVD／CVD 薄膜",
-          "desc": "種子層、阻障層與介電層的沉積與膜厚控制",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "高",
-          "kw": "薄膜 封裝 製程"
-        },
-        {
-          "id": "etch-clean",
-          "name": "乾／濕蝕刻與清洗",
-          "desc": "介電層開孔、種子層移除與表面潔淨度管理",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "高",
-          "kw": "蝕刻 封裝"
-        },
-        {
-          "id": "tsv",
-          "name": "TSV 矽穿孔",
-          "desc": "深孔蝕刻、絕緣、填孔與背面露頭",
-          "techs": [
-            "cowos",
-            "soic"
-          ],
-          "transfer": "低",
-          "kw": "TSV"
-        },
-        {
-          "id": "tgv",
-          "name": "TGV 玻璃穿孔",
-          "desc": "雷射改質加蝕刻成孔、孔壁金屬化與填孔",
-          "techs": [
-            "glass"
-          ],
-          "transfer": "中",
-          "kw": "TGV 玻璃"
-        },
-        {
-          "id": "thinning",
-          "name": "薄化與化學機械研磨（CMP）",
-          "desc": "晶圓或玻璃薄化、平坦化與表面粗糙度控制",
-          "techs": [
-            "soic",
-            "hb",
-            "glass"
-          ],
-          "transfer": "中",
-          "kw": "CMP 研磨 製程"
-        },
-        {
-          "id": "hybrid-bond",
-          "name": "混合鍵合",
-          "desc": "銅對銅直接鍵合、表面活化與奈米級對位",
-          "techs": [
-            "soic",
-            "hb"
-          ],
-          "transfer": "低",
-          "kw": "Hybrid Bonding"
-        },
-        {
-          "id": "tcb",
-          "name": "微凸塊與熱壓鍵合（TCB）",
-          "desc": "微凸塊製作、熱壓鍵合與 HBM 堆疊",
-          "techs": [
-            "cowos",
-            "soic"
-          ],
-          "transfer": "低",
-          "kw": "TCB 熱壓"
-        },
-        {
-          "id": "die-place",
-          "name": "高精度晶片取放",
-          "desc": "晶片對晶圓或晶片對面板的貼裝精度與產速",
-          "techs": [
-            "cowos",
-            "info",
-            "plp",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "Die Bond 黏晶"
-        },
-        {
-          "id": "molding",
-          "name": "模封與底部填充",
-          "desc": "壓縮模封、底部填充材料與空洞控制",
-          "techs": [
-            "cowos",
-            "info",
-            "plp"
-          ],
-          "transfer": "低",
-          "kw": "Molding 封裝"
-        },
-        {
-          "id": "temp-bond",
-          "name": "暫時鍵合與解鍵合",
-          "desc": "載板貼合、雷射或熱解鍵合，避免薄片破損",
-          "techs": [
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "中",
-          "kw": "Debond 暫時鍵合"
-        },
-        {
-          "id": "laser",
-          "name": "雷射加工",
-          "desc": "雷射切割、改質、剝離與鑽孔",
-          "techs": [
-            "plp",
-            "glass",
-            "mled"
-          ],
-          "transfer": "高",
-          "kw": "雷射 加工 製程"
-        }
-      ]
+     "id": "glass-proc",
+     "name": "玻璃基板加工",
+     "desc": "玻璃的切割、研磨與搬運",
+     "kw": "玻璃基板"
     },
     {
-      "name": "材料與基板",
-      "skills": [
-        {
-          "id": "glass-mat",
-          "name": "玻璃材料特性與破片控制",
-          "desc": "玻璃成分選擇、強化、邊緣處理與搬運破片管理",
-          "techs": [
-            "glass",
-            "plp"
-          ],
-          "transfer": "高",
-          "kw": "玻璃基板 工程師"
-        },
-        {
-          "id": "dielectric",
-          "name": "有機介電材料塗佈與固化",
-          "desc": "PI、ABF 等材料的塗佈、壓合、固化與附著力",
-          "techs": [
-            "cowos",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "高",
-          "kw": "PI 塗佈"
-        },
-        {
-          "id": "warpage",
-          "name": "翹曲與應力管理",
-          "desc": "熱膨脹係數匹配、製程應力與大尺寸翹曲控制",
-          "techs": [
-            "cowos",
-            "plp",
-            "glass"
-          ],
-          "transfer": "中",
-          "kw": "翹曲 封裝"
-        },
-        {
-          "id": "optical-mat",
-          "name": "光學材料與光波導",
-          "desc": "光學膠、透鏡、波導材料的選用與製作",
-          "techs": [
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "光波導"
-        }
-      ]
+     "id": "glass-edge",
+     "name": "玻璃邊緣強化",
+     "desc": "降低玻璃破片的邊緣處理",
+     "kw": "玻璃 強化"
     },
     {
-      "name": "光電整合",
-      "skills": [
-        {
-          "id": "siph",
-          "name": "矽光子元件設計",
-          "desc": "調變器、光偵測器與光波導的設計與製程",
-          "techs": [
-            "cpo"
-          ],
-          "transfer": "低",
-          "kw": "矽光子"
-        },
-        {
-          "id": "fiber",
-          "name": "光纖耦合與主動對位",
-          "desc": "光纖陣列、光學引擎與晶片的次微米對位",
-          "techs": [
-            "cpo"
-          ],
-          "transfer": "低",
-          "kw": "光纖 耦合"
-        },
-        {
-          "id": "mled-tech",
-          "name": "Micro LED 巨量轉移與檢測",
-          "desc": "Micro LED 磊晶、巨量轉移、修補與光電檢測",
-          "techs": [
-            "mled"
-          ],
-          "transfer": "高",
-          "kw": "Micro LED 巨量轉移"
-        },
-        {
-          "id": "opto-thermal",
-          "name": "光電共封裝熱管理",
-          "desc": "雷射光源與高功率晶片並存時的散熱設計",
-          "techs": [
-            "cpo",
-            "mled"
-          ],
-          "transfer": "低",
-          "kw": "散熱 光通訊 封裝"
-        }
-      ]
+     "id": "pi-coat",
+     "name": "PI 塗佈",
+     "desc": "聚醯亞胺介電層的塗佈與固化",
+     "kw": "PI 塗佈"
     },
     {
-      "name": "設計與模擬",
-      "skills": [
-        {
-          "id": "pkg-design",
-          "name": "封裝與中介層佈線設計",
-          "desc": "封裝 EDA 工具、訊號與電源完整性（SI／PI）",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "低",
-          "kw": "封裝設計 SI PI"
-        },
-        {
-          "id": "sim",
-          "name": "熱、應力與翹曲模擬",
-          "desc": "有限元素分析，預測製程與使用中的變形與失效",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "封裝 模擬 有限元素"
-        },
-        {
-          "id": "chiplet",
-          "name": "小晶片介面與測試設計",
-          "desc": "UCIe 等晶片互連標準與可測試性設計（DFT）",
-          "techs": [
-            "cowos",
-            "soic"
-          ],
-          "transfer": "低",
-          "kw": "Chiplet UCIe"
-        }
-      ]
+     "id": "abf",
+     "name": "ABF 壓合",
+     "desc": "增層材料的真空壓合",
+     "kw": "ABF 載板"
     },
     {
-      "name": "量測、良率與品質",
-      "skills": [
-        {
-          "id": "aoi",
-          "name": "光學檢測（AOI）與 AI 缺陷分類",
-          "desc": "線路、顆粒與外觀缺陷的自動檢測與影像分類",
-          "techs": [
-            "cowos",
-            "info",
-            "plp",
-            "glass",
-            "mled"
-          ],
-          "transfer": "高",
-          "kw": "AOI 封裝"
-        },
-        {
-          "id": "metrology",
-          "name": "3D 量測",
-          "desc": "X 光、紅外、膜厚、翹曲與疊對量測",
-          "techs": [
-            "cowos",
-            "soic",
-            "plp",
-            "hb",
-            "glass"
-          ],
-          "transfer": "中",
-          "kw": "量測 封裝 X-ray"
-        },
-        {
-          "id": "fa",
-          "name": "失效分析",
-          "desc": "切片、SEM／FIB、熱點定位與根因分析",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "失效分析 FA"
-        },
-        {
-          "id": "reliability",
-          "name": "可靠度測試",
-          "desc": "溫度循環、高溫高濕等 JEDEC 標準測試與壽命評估",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "低",
-          "kw": "可靠度 封裝"
-        },
-        {
-          "id": "test",
-          "name": "電性測試與良品裸晶（KGD）",
-          "desc": "探針測試、系統級測試與已知良品晶片管理",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp"
-          ],
-          "transfer": "低",
-          "kw": "晶圓測試 KGD"
-        },
-        {
-          "id": "yield",
-          "name": "良率分析與統計製程管制",
-          "desc": "SPC、良率大數據分析與跨站關聯",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "高",
-          "kw": "良率 工程師 封裝"
-        }
-      ]
+     "id": "warpage",
+     "name": "翹曲控制",
+     "desc": "控制大尺寸基板的變形",
+     "kw": "翹曲 封裝"
     },
     {
-      "name": "廠務、設備與量產",
-      "skills": [
-        {
-          "id": "facility",
-          "name": "無塵室與廠務系統",
-          "desc": "潔淨度等級提升、超純水、化學品供應與廢水處理",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "高",
-          "kw": "廠務 半導體"
-        },
-        {
-          "id": "equip",
-          "name": "設備維護與改造",
-          "desc": "大尺寸設備保養、改機與新機台驗收",
-          "techs": [
-            "plp",
-            "glass",
-            "mled"
-          ],
-          "transfer": "高",
-          "kw": "設備工程師 封裝"
-        },
-        {
-          "id": "automation",
-          "name": "產線自動化與製造執行系統",
-          "desc": "自動搬送、CIM／MES 與面板級追溯",
-          "techs": [
-            "cowos",
-            "info",
-            "plp",
-            "glass"
-          ],
-          "transfer": "高",
-          "kw": "自動化 MES 半導體"
-        }
-      ]
-    },
-    {
-      "name": "客戶與管理",
-      "skills": [
-        {
-          "id": "npi",
-          "name": "客戶認證與新產品導入",
-          "desc": "半導體客戶的產品認證、試產到量產流程",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "NPI 封裝"
-        },
-        {
-          "id": "quality",
-          "name": "半導體品質系統與客戶稽核",
-          "desc": "半導體業品質規範、變更管理與客戶稽核應對",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "半導體 品保 客戶稽核"
-        },
-        {
-          "id": "pm",
-          "name": "跨廠專案管理",
-          "desc": "與晶圓廠、封測廠、設備與材料商的協同開發",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "先進封裝 專案管理"
-        },
-        {
-          "id": "ip",
-          "name": "專利與智財佈局",
-          "desc": "先進封裝專利檢索、迴避設計與授權",
-          "techs": [
-            "cowos",
-            "soic",
-            "info",
-            "plp",
-            "hb",
-            "glass",
-            "cpo",
-            "mled"
-          ],
-          "transfer": "中",
-          "kw": "專利工程師 半導體"
-        }
-      ]
+     "id": "waveguide",
+     "name": "光波導製作",
+     "desc": "製作傳導光訊號的波導",
+     "kw": "光波導"
     }
-  ],
-  "note": "技能清單為分析整理，供內部討論參考；104 連結為即時關鍵字搜尋，職缺內容以 104 網站為準。"
+   ]
+  },
+  {
+   "name": "光電整合",
+   "skills": [
+    {
+     "id": "siph",
+     "name": "矽光子元件設計",
+     "desc": "設計矽晶片上的光元件",
+     "kw": "矽光子"
+    },
+    {
+     "id": "fiber",
+     "name": "光纖耦合對位",
+     "desc": "把光纖精準對準光晶片",
+     "kw": "光纖 耦合"
+    },
+    {
+     "id": "mled-transfer",
+     "name": "Micro LED 巨量轉移",
+     "desc": "把大量微小 LED 一次轉移",
+     "kw": "Micro LED 巨量轉移"
+    },
+    {
+     "id": "mled-repair",
+     "name": "Micro LED 修補",
+     "desc": "找出並修補壞點",
+     "kw": "Micro LED 修補"
+    },
+    {
+     "id": "opto-cooling",
+     "name": "光模組散熱設計",
+     "desc": "雷射光源與晶片的散熱",
+     "kw": "光模組 散熱"
+    }
+   ]
+  },
+  {
+   "name": "設計與模擬",
+   "skills": [
+    {
+     "id": "pkg-layout",
+     "name": "封裝佈線設計",
+     "desc": "用 EDA 工具設計封裝線路",
+     "kw": "封裝 Layout"
+    },
+    {
+     "id": "si",
+     "name": "訊號完整性分析（SI）",
+     "desc": "確保高速訊號不失真",
+     "kw": "Signal Integrity"
+    },
+    {
+     "id": "pi",
+     "name": "電源完整性分析（PI）",
+     "desc": "確保供電穩定",
+     "kw": "Power Integrity"
+    },
+    {
+     "id": "thermal-sim",
+     "name": "熱模擬",
+     "desc": "預測封裝的溫度分布",
+     "kw": "熱模擬 封裝"
+    },
+    {
+     "id": "stress-sim",
+     "name": "應力模擬",
+     "desc": "預測變形與破裂風險",
+     "kw": "應力 模擬 有限元素"
+    },
+    {
+     "id": "ucie",
+     "name": "Chiplet 介面設計（UCIe）",
+     "desc": "小晶片之間的互連介面",
+     "kw": "UCIe Chiplet"
+    },
+    {
+     "id": "dft",
+     "name": "可測試性設計（DFT）",
+     "desc": "讓晶片容易測試的設計",
+     "kw": "DFT"
+    }
+   ]
+  },
+  {
+   "name": "量測、良率與品質",
+   "skills": [
+    {
+     "id": "aoi",
+     "name": "AOI 光學檢測",
+     "desc": "自動光學外觀檢測",
+     "kw": "AOI"
+    },
+    {
+     "id": "ai-defect",
+     "name": "AI 缺陷分類",
+     "desc": "用影像 AI 分類缺陷",
+     "kw": "AI 影像 缺陷"
+    },
+    {
+     "id": "xray",
+     "name": "X 光檢測",
+     "desc": "檢查內部空洞與接點",
+     "kw": "X-ray 檢測"
+    },
+    {
+     "id": "film-meas",
+     "name": "膜厚量測",
+     "desc": "量測薄膜厚度",
+     "kw": "膜厚 量測"
+    },
+    {
+     "id": "warp-meas",
+     "name": "翹曲量測",
+     "desc": "量測基板與晶片的變形",
+     "kw": "翹曲 量測"
+    },
+    {
+     "id": "fa",
+     "name": "失效分析（FA）",
+     "desc": "找出產品失效的原因",
+     "kw": "失效分析"
+    },
+    {
+     "id": "sem-fib",
+     "name": "SEM／FIB 分析",
+     "desc": "用電子顯微鏡看微結構",
+     "kw": "SEM FIB"
+    },
+    {
+     "id": "reliability",
+     "name": "可靠度測試",
+     "desc": "溫度循環、高溫高濕等測試",
+     "kw": "可靠度 測試"
+    },
+    {
+     "id": "cp-test",
+     "name": "晶圓測試（CP）",
+     "desc": "切割前的探針電性測試",
+     "kw": "CP 測試"
+    },
+    {
+     "id": "ft-test",
+     "name": "成品測試（FT）",
+     "desc": "封裝後的最終電性測試",
+     "kw": "FT 測試"
+    },
+    {
+     "id": "spc",
+     "name": "統計製程管制（SPC）",
+     "desc": "用統計方法監控製程",
+     "kw": "SPC"
+    },
+    {
+     "id": "yield",
+     "name": "良率分析",
+     "desc": "找出影響良率的關鍵因素",
+     "kw": "良率 分析"
+    }
+   ]
+  },
+  {
+   "name": "廠務、設備與量產",
+   "skills": [
+    {
+     "id": "cleanroom",
+     "name": "無塵室管理",
+     "desc": "潔淨度維持與提升",
+     "kw": "無塵室"
+    },
+    {
+     "id": "upw",
+     "name": "超純水系統",
+     "desc": "超純水的製造與供應",
+     "kw": "超純水"
+    },
+    {
+     "id": "chem-supply",
+     "name": "化學品供應系統",
+     "desc": "製程化學品的輸送與管理",
+     "kw": "化學品 供應 系統"
+    },
+    {
+     "id": "wastewater",
+     "name": "廢水處理",
+     "desc": "製程廢水的處理與回收",
+     "kw": "廢水處理 半導體"
+    },
+    {
+     "id": "pm-equip",
+     "name": "設備維護",
+     "desc": "機台保養與故障排除",
+     "kw": "設備工程師 半導體"
+    },
+    {
+     "id": "equip-mod",
+     "name": "設備改機",
+     "desc": "既有機台改造為新用途",
+     "kw": "設備 改機"
+    },
+    {
+     "id": "amhs",
+     "name": "自動搬送（AMHS）",
+     "desc": "廠內自動物料搬送",
+     "kw": "AMHS 自動搬送"
+    },
+    {
+     "id": "mes",
+     "name": "製造執行系統（MES）",
+     "desc": "生產排程與追溯系統",
+     "kw": "MES 半導體"
+    }
+   ]
+  },
+  {
+   "name": "客戶與管理",
+   "skills": [
+    {
+     "id": "qual",
+     "name": "客戶產品認證",
+     "desc": "依客戶規範完成認證",
+     "kw": "產品認證 半導體"
+    },
+    {
+     "id": "npi",
+     "name": "新產品導入（NPI）",
+     "desc": "從試產到量產的導入",
+     "kw": "NPI 封裝"
+    },
+    {
+     "id": "qms",
+     "name": "品質系統",
+     "desc": "半導體品質管理制度",
+     "kw": "品質系統 半導體"
+    },
+    {
+     "id": "audit",
+     "name": "客戶稽核應對",
+     "desc": "準備與應對客戶稽核",
+     "kw": "客戶稽核"
+    },
+    {
+     "id": "proj-mgmt",
+     "name": "專案管理",
+     "desc": "跨部門、跨廠的開發專案管理",
+     "kw": "專案管理 封裝"
+    },
+    {
+     "id": "patent",
+     "name": "專利分析",
+     "desc": "專利檢索與迴避設計",
+     "kw": "專利工程師 半導體"
+    }
+   ]
+  }
+ ],
+ "note": "技能清單為分析整理，供內部討論參考；104 連結為即時關鍵字搜尋，職缺內容以 104 網站為準。"
 }
