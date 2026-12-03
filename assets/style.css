@@ -357,6 +357,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; color: var(
 .sk-info { display: grid; }
 .sk-links { white-space: nowrap; display: inline-flex; gap: 12px; align-items: center; }
 .sk-add { display: flex; gap: 8px; padding: 10px 6px 6px; border-top: 1px dashed var(--border); }
+.sk-other { border: 2px dashed color-mix(in srgb, var(--s2) 45%, var(--border)); }
 .sk-add input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px dashed var(--axis); border-radius: 8px; padding: 6px 10px; }
 @media (max-width: 700px) {
   .sk-row { grid-template-columns: auto minmax(0, 1fr); }

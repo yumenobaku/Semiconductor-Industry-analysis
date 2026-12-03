@@ -384,8 +384,11 @@
     const cur = () => preview || { picks, custom, info };
     const save = () => { store.set('allowance-picks', [...picks]); store.set('allowance-custom', custom); };
     const job104 = (kw) => `https://www.104.com.tw/jobs/search/?keyword=${encodeURIComponent(kw)}`;
-    const groupSkills = (gi, c) => [...d.groups[gi].skills, ...c.custom.filter((x) => x.g === gi).map((x) => ({ ...x, custom: true, kw: x.name }))];
-    const picked = (c) => d.groups.flatMap((g, gi) => groupSkills(gi, c).filter((s) => c.picks.has(s.id)).map((s) => ({ ...s, group: g.name })));
+    // 主管自行新增的技能獨立成最後一區
+    const OTHER = d.groups.length;
+    const groups = [...d.groups, { name: '其他：清單沒有的技能', skills: [] }];
+    const groupSkills = (gi, c) => gi === OTHER ? c.custom.map((x) => ({ ...x, custom: true, kw: x.name })) : d.groups[gi].skills;
+    const picked = (c) => groups.flatMap((g, gi) => groupSkills(gi, c).filter((s) => c.picks.has(s.id)).map((s) => ({ ...s, group: g.name })));
 
     $('#skills-lede').textContent = d.lede;
     $('#skills-note').textContent = d.note;
@@ -396,18 +399,20 @@
     function draw() {
       const c = cur(), list = picked(c);
       $('#sk-count').innerHTML = `已勾選 <b>${list.length}</b> 項` + (list.length ? `：${list.map((s) => esc(s.name)).join('、')}` : '');
-      $('#skills-list').innerHTML = d.groups.map((g, gi) => {
+      $('#skills-list').innerHTML = groups.map((g, gi) => {
         const rows = groupSkills(gi, c), n = rows.filter((s) => c.picks.has(s.id)).length;
-        return `<div class="card sk-group ${n ? '' : 'none-picked'}"><h3>${esc(g.name)}
+        if (gi === OTHER && preview && !rows.length) return '';
+        return `<div class="card sk-group ${n ? '' : 'none-picked'} ${gi === OTHER ? 'sk-other' : ''}"><h3>${esc(g.name)}
           <span class="sk-group-tools small"><span class="muted">${n} / ${rows.length}</span>
-          ${preview ? '' : `<button class="link-btn" data-all="${gi}">${n === rows.length ? '取消全選' : '全選本類'}</button>`}</span></h3>
+          ${preview || !rows.length ? '' : `<button class="link-btn" data-all="${gi}">${n === rows.length ? '取消全選' : '全選本類'}</button>`}</span></h3>
           ${rows.map((s) => `<label class="sk-row ${c.picks.has(s.id) ? 'on' : 'off'}">
             <input type="checkbox" data-id="${esc(s.id)}" ${c.picks.has(s.id) ? 'checked' : ''} ${preview ? 'disabled' : ''}>
             <span class="sk-info"><b>${esc(s.name)}${s.custom ? ' <span class="badge">自行新增</span>' : ''}</b>${s.desc ? `<span class="small muted">${esc(s.desc)}</span>` : ''}</span>
             <span class="sk-links small"><a href="${job104(s.kw)}" target="_blank" rel="noopener" title="在 104 搜尋：${esc(s.kw)}">104 職缺 ↗</a>
             ${s.custom && !preview ? `<button class="link-btn sk-del" data-del="${esc(s.id)}" title="刪除這個自訂技能">刪除</button>` : ''}</span>
           </label>`).join('')}
-          ${preview ? '' : `<form class="sk-add" data-g="${gi}"><input type="text" maxlength="40" placeholder="清單沒有的技能？在這裡輸入後按新增" aria-label="在${esc(g.name)}新增技能"><button class="btn ghost" type="submit">新增</button></form>`}
+          ${gi === OTHER && !rows.length ? '<p class="small muted" style="margin:4px 0 8px">上面 7 大類沒有的技能，請在下方輸入後按「新增」，會自動勾選。</p>' : ''}
+          ${gi === OTHER && !preview ? `<form class="sk-add"><input type="text" maxlength="40" placeholder="輸入技能名稱，例如：玻璃基板金屬化" aria-label="新增清單沒有的技能"><button class="btn" type="submit">新增</button></form>` : ''}
           </div>`;
       }).join('');
     }
@@ -428,10 +433,14 @@
       e.preventDefault(); if (preview) return;
       const f = e.target, name = f.querySelector('input').value.trim(); if (!name) return;
       const id = 'c' + Date.now().toString(36);
-      custom.push({ id, g: +f.dataset.g, name }); picks.add(id); save(); draw(); // 新增的技能預設勾選
-      $(`.sk-add[data-g="${f.dataset.g}"] input`)?.focus();
+      custom.push({ id, name }); picks.add(id); save(); draw(); // 新增的技能預設勾選
+      $('.sk-add input')?.focus();
     });
 
+    $('#sk-goto-other').addEventListener('click', () => {
+      const f = $('.sk-add'); if (!f) return;
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.querySelector('input').focus({ preventScroll: true });
+    });
     const hint = (msg) => { $('#sk-hint').textContent = msg; };
     $('#sk-csv').addEventListener('click', () => {
       const c = cur(), list = picked(c);
@@ -454,7 +463,7 @@
     $('#sk-share').addEventListener('click', async () => {
       const c = cur();
       const builtin = [...c.picks].filter((id) => ids.has(id));
-      const cust = c.custom.filter((x) => c.picks.has(x.id)).map((x) => [x.g, x.name]);
+      const cust = c.custom.filter((x) => c.picks.has(x.id)).map((x) => x.name);
       const url = `${location.origin}${location.pathname}#skills/${builtin.join(',') || '-'}~${encodeURIComponent(c.info.who || '')}~${encodeURIComponent(JSON.stringify(cust))}`;
       try { await navigator.clipboard.writeText(url); hint('已複製分享連結，貼到 Email 或 LINE 傳出即可。對方打開只會看到你的勾選，不會改到他自己的。'); }
       catch { hint('無法自動複製，請手動複製這個連結：' + url); }
@@ -486,8 +495,9 @@
       let cust = [];
       try { cust = JSON.parse(dec(cj) || '[]'); } catch { cust = []; }
       if (!Array.isArray(cust)) cust = [];
-      const pc = cust.filter((x) => Array.isArray(x) && d.groups[x[0]] && typeof x[1] === 'string')
-        .map((x, i) => ({ id: 'c-share' + i, g: x[0], name: x[1].slice(0, 40) }));
+      // 相容舊格式 [大類, 名稱]
+      const pc = cust.map((x) => Array.isArray(x) ? x[1] : x).filter((x) => typeof x === 'string' && x.trim())
+        .map((x, i) => ({ id: 'c-share' + i, name: x.slice(0, 40) }));
       const pk = new Set([...code.split(',').filter((id) => ids.has(id)), ...pc.map((x) => x.id)]);
       setPreview({ picks: pk, custom: pc, info: { who: dec(who) } });
     };
