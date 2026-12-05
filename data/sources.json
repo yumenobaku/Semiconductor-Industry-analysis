@@ -163,5 +163,53 @@
     "url": "https://www.cna.com.tw/news/afe/202610040107.aspx",
     "date": "2026-10-04",
     "tier": "人才與招募"
+  },
+  "technews-cpo-2026": {
+    "title": "科技新報：矽光子商轉元年，台積電、日月光領軍台灣供應鏈",
+    "url": "https://technews.tw/2026/03/17/silicon-photonics-hits-the-market-tsmc-and-ase-spearhead-taiwans-strategic-push/",
+    "date": "2026-03-17",
+    "tier": "CPO 與矽光子"
+  },
+  "technews-coupe-semicon": {
+    "title": "科技新報：台積電 SEMICON Taiwan 2026 談 COUPE 光互連",
+    "url": "https://technews.tw/2026/08/31/tsmc-coupe-semicon-taiwan-2026/",
+    "date": "2026-08-31",
+    "tier": "CPO 與矽光子"
+  },
+  "udn-cpo-nvidia": {
+    "title": "經濟日報：輝達全面導入 CPO，8 大供應鏈題材",
+    "url": "https://money.udn.com/money/story/5607/9649141",
+    "date": "2026-07-24",
+    "tier": "CPO 與矽光子"
+  },
+  "udn-cpo-test": {
+    "title": "經濟日報：CPO 真正卡關在測試，光電同測成量產瓶頸",
+    "url": "https://money.udn.com/money/story/5607/9834024",
+    "date": "2026-10-24",
+    "tier": "CPO 與矽光子"
+  },
+  "udn-bofa-cpo": {
+    "title": "經濟日報：美銀，台積電攻 CPO 躍長期贏家",
+    "url": "https://money.udn.com/money/story/5607/9914232",
+    "date": "2026-12-02",
+    "tier": "CPO 與矽光子"
+  },
+  "udn-mtk-ayar": {
+    "title": "經濟日報：聯發科與 Ayar Labs 光學引擎設計定案",
+    "url": "https://money.udn.com/money/story/5607/9919268",
+    "date": "2026-12-04",
+    "tier": "CPO 與矽光子"
+  },
+  "technews-intel-glass": {
+    "title": "科技新報：英特爾玻璃基板搭 CPO 原型首度亮相",
+    "url": "https://technews.tw/2026/05/21/intel-glass-substrate-prototype/",
+    "date": "2026-05-21",
+    "tier": "CPO 與矽光子"
+  },
+  "nvidia-photonics": {
+    "title": "NVIDIA：Spectrum-X Photonics 共同封裝光學交換器發表",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-spectrum-x-co-packaged-optics-networking-switches-ai-factories",
+    "date": "2025-03-18",
+    "tier": "CPO 與矽光子"
   }
 }

@@ -376,3 +376,22 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; color: var(
   #view-skills .sk-group.none-picked { display: none; }
   #view-skills .sk-row, #view-skills .card { break-inside: avoid; box-shadow: none; }
 }
+
+/* CPO 供應鏈 */
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.cpo-flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.cpo-stage { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-top: 4px solid var(--muted); }
+.cpo-stage[hidden] { display: none; }
+.cpo-stage.fit-高 { border-top-color: var(--s2); }
+.cpo-stage.fit-中 { border-top-color: color-mix(in srgb, var(--s2) 50%, var(--surface)); }
+.cpo-stage h3 { margin: 0; font-size: 16px; }
+.cpo-stage p { margin: 0; color: var(--text-2); }
+.cpo-step { display: flex; align-items: center; justify-content: space-between; }
+.cpo-num { font-size: 12px; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); }
+.cpo-co { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); }
+.cpo-stage.fit-高 .cpo-co b { color: var(--hi); }
+.cpo-timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+.cpo-timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 8px 0 12px 16px; position: relative; }
+.cpo-timeline li::before { content: ""; position: absolute; left: -7px; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--s1); border: 2px solid var(--bg); }
+.cpo-when { font-weight: 700; color: var(--s1); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .cpo-timeline li { grid-template-columns: 1fr; gap: 2px; } }
