@@ -56,7 +56,7 @@
   }
 
   /* ---------- Router ---------- */
-  const views = ['overview', 'map', 'packaging', 'supply', 'chain', 'company', 'talent', 'skills', 'news', 'sources'];
+  const views = ['overview', 'map', 'packaging', 'supply', 'chain', 'cpo', 'company', 'talent', 'skills', 'news', 'sources'];
   const onShow = {};
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'overview').split('/');
@@ -350,6 +350,35 @@
     });
   }
 
+  /* ---------- CPO ---------- */
+  function renderCPO(c, sources) {
+    const links = (ids) => (ids || []).map((id) => srcLink(sources[id], true)).filter(Boolean).join('、');
+    $('#cpo-lede').textContent = c.lede;
+    $('#cpo-kpis').innerHTML = c.kpis.map((k) => `
+      <div class="card kpi"><div class="label">${esc(k.label)}</div><div class="value">${esc(k.value)}</div><div class="note">${esc(k.note)}${k.source && sources[k.source] ? ' · ' + srcLink(sources[k.source], true) : ''}</div></div>`).join('');
+    $('#cpo-flow').innerHTML = c.stages.map((s) => `
+      <div class="card cpo-stage fit-${esc(s.fit)}" data-fit="${esc(s.fit)}">
+        <div class="cpo-step"><span class="cpo-num">${s.step}</span><i class="lvl lvl-${esc(s.fit)}" title="公司可切入程度：${esc(s.fit)}"></i></div>
+        <h3>${esc(s.name)}</h3>
+        <p class="small">${esc(s.what)}</p>
+        <div class="small"><span class="muted">台灣：</span>${s.tw.map(esc).join('、')}</div>
+        <div class="small"><span class="muted">國際：</span>${s.global.map(esc).join('、')}</div>
+        <div class="cpo-co small"><b>公司可切入：${esc(s.fit)}</b>　${esc(s.company)}</div>
+      </div>`).join('');
+    $('#cpo-only').addEventListener('click', (e) => {
+      const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+      e.currentTarget.setAttribute('aria-pressed', on);
+      $$('#cpo-flow .cpo-stage').forEach((el) => { el.hidden = on && el.dataset.fit === '低'; });
+    });
+    $('#cpo-entries').innerHTML = c.entries.map((e) => `
+      <div class="card"><h3>${esc(e.title)} <span class="badge${e.level === '高' ? ' hi' : ''}">${esc(e.when)}</span></h3><p style="margin:0">${esc(e.body)}</p></div>`).join('');
+    $('#cpo-timeline').innerHTML = c.timeline.map((t) => `
+      <li><span class="cpo-when">${esc(t.when)}</span><div><b>${esc(t.title)}</b><p class="small" style="margin:2px 0">${esc(t.body)}</p><span class="small muted">${links(t.sources)}</span></div></li>`).join('');
+    $('#cpo-risks').innerHTML = c.risks.map((r) => `<li>${esc(r)}</li>`).join('');
+    $('#cpo-watch').innerHTML = c.watch.map((r) => `<li>${esc(r)}</li>`).join('');
+    $('#cpo-note').textContent = c.note;
+  }
+
   /* ---------- Talent ---------- */
   function renderTalent(t, sources) {
     $('#talent-lede').textContent = t.lede;
@@ -634,9 +663,9 @@
   async function boot() {
     initTheme();
     try {
-      const [meta, sites, packaging, supply, company, sources, newsIdx, valueChain, talent, skills] = await Promise.all([
+      const [meta, sites, packaging, supply, company, sources, newsIdx, valueChain, talent, skills, cpo] = await Promise.all([
         getJSON('data/meta.json'), getJSON('data/sites.json'), getJSON('data/packaging.json'),
-        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'), getJSON('data/value-chain.json'), getJSON('data/talent.json'), getJSON('data/skills.json'),
+        getJSON('data/supply-chain.json'), getJSON('data/company.json'), getJSON('data/sources.json'), getJSON('data/news/index.json'), getJSON('data/value-chain.json'), getJSON('data/talent.json'), getJSON('data/skills.json'), getJSON('data/cpo.json'),
       ]);
       const issues = await Promise.all(newsIdx.issues.map((d) => getJSON(`data/news/${d}.json`)));
       renderOverview(meta);
@@ -645,6 +674,7 @@
       renderSupply(supply);
       renderCompany(company, sources);
       renderChain(valueChain, company);
+      renderCPO(cpo, sources);
       renderTalent(talent, sources);
       renderSkills(skills);
       renderNews(issues);
