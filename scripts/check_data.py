@@ -16,7 +16,7 @@ for p in sorted(root.rglob("*.json")):
     load(p)
 
 idx = load(root / "news" / "index.json") or {"issues": []}
-cats = {"台積電", "供應鏈", "公司"}
+cats = {"台積電", "CPO", "供應鏈", "公司"}
 for d in idx.get("issues", []):
     p = root / "news" / f"{d}.json"
     if not p.exists():
