@@ -1,0 +1,32 @@
+{
+  "issue": 9,
+  "date": "2026-12-05",
+  "headline": "CPO 專題：日月光預估 2027 年 CPO 營收逾 5 億美元、超過三家客戶在開發；聯發科集團以台積電 COUPE 為核心的矽光生態系成形；意法半導體收購葡萄牙光子設計公司。從本期起每日固定追蹤 CPO／矽光子。",
+  "items": [
+    { "date": "2026-12-05", "category": "CPO", "title": "立碁跳過 800G，1.6T 光模組明年放量", "url": "https://money.udn.com/money/story/5612/9921015",
+      "summary": "LED 封裝廠轉型，與工研院開發每通道 200G 矽光模組；1.6T 樣品客戶驗證中，預計 2027 年第一季放量；新 Class 1000 無塵室初期月產 1 萬組，2027 年資本支出上限約 3 億元；1.6T 模組單價約 2,000–3,000 美元。" },
+    { "date": "2026-12-04", "category": "CPO", "title": "日月光：2027 年 CPO 營收將破 5 億美元", "url": "https://www.ctee.com.tw/news/20261204700069-439901",
+      "summary": "CPO 2027 年開始商業放量，客戶超過三家（交換器與雲端 ASIC），不只輝達；先進封裝測試（LEAP）2026 年目標由 37 億上修到逾 40 億美元，2027 年可望倍增到約 80 億美元。矽品 10 月與輝達簽光引擎擴產協議，2027 年中產能達目前 15 倍、2028 年底再翻倍。" },
+    { "date": "2026-12-04", "category": "CPO", "title": "聯發科集團矽光生態系成形", "url": "https://www.ctee.com.tw/news/20261204700066-430501",
+      "summary": "聯發科今年第一季以 9,000 萬美元取得 Ayar Labs 約 2.4% 股權，不到一年完成 COUPE 光引擎設計定案；分工為聯發科做 SerDes／ASIC（Scale-Up）、達發做光 DSP 與 TIA（Scale-Out）、元澄半導體做矽光晶片與光電封裝，達發再加碼元澄 2.1%。" },
+    { "date": "2026-12-03", "category": "CPO", "title": "意法半導體收購葡萄牙光子公司 PICadvanced", "url": "https://globenewswire.com/news-release/2026/12/03/3414474/0/en/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced.html",
+      "summary": "PICadvanced 做光子／電子 IC 設計、光學封裝與光電測試；ST 要以 300mm PIC100／B55X 平台提供從代工到完整 ASIC 的光引擎服務，涵蓋可插拔、NPO 與 CPO，預計 2026 年底完成交易，金額未揭露。" },
+    { "date": "2026-12-02", "category": "CPO", "title": "Ayar Labs 與聯發科在 COUPE 完成多款光引擎投片", "url": "https://finance.yahoo.com/technology/ai/articles/ayar-labs-mediatek-collaborate-tape-210000205.html",
+      "summary": "三類光引擎：OCI-MSA 第一代、第二代，以及每波長 200Gbps PAM4 CWDM；鎖定 Scale-Up 的 NPO 與 CPO；COUPE 以混合鍵合結合電子與光子 IC，下一步是送樣給客戶評估（未給日期）。" }
+  ],
+  "unverified": [
+    "日月光未說明 CPO 出貨確切放量時間點，也未公布客戶名單。",
+    "立碁 1.6T 模組客戶與量產良率尚未公開。"
+  ],
+  "implications": [
+    { "title": "CPO 封裝 2027 年放量，供應鏈卡位窗口在 2026–2027", "body": "日月光與矽品已在擴光引擎產能，台積電 COUPE 的設計客戶也從輝達、博通延伸到聯發科；光纖對位、玻璃類光學元件、精密封裝材料的認證需要一年以上，公司若要切入應在明年上半年前送樣（推論）。" },
+    { "title": "光引擎走向「設計＋封裝」整合", "body": "意法、聯發科都在補齊從設計到光學封裝測試的能力，未來採購方會偏好能一起解決光電封裝與測試的夥伴；公司的顯示面板光學與大面積製程經驗可評估以合作開發而非單純代工切入（推論）。" }
+  ],
+  "next": [
+    "台積電 COUPE 量產時程與第二代 COUPE 客戶",
+    "輝達、博通 CPO 交換器出貨量與新一代規格",
+    "Ayar Labs／聯發科光引擎首批樣品",
+    "日月光、矽品光引擎擴產進度",
+    "雷射光源（CW Laser）、光纖陣列（FAU）、玻璃基板與光波導供應商動態"
+  ]
+}

@@ -54,7 +54,7 @@ python3 -m http.server 8000
 
 ```bash
 python3 scripts/new_issue.py 2026-12-07   # 建立空白檔並登記到 index.json
-# 編輯 data/news/2026-12-07.json，category 只能是「台積電」「供應鏈」「公司」
+# 編輯 data/news/2026-12-07.json，category 只能是「台積電」「CPO」「供應鏈」「公司」（CPO＝共同封裝光學、矽光子、光引擎、雷射、光纖對位等光互連消息）
 # 更新 data/meta.json 的 updated
 python3 scripts/check_data.py             # 檢查格式
 git add data && git commit -m "第 2 期情報" && git push

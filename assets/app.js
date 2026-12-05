@@ -5,7 +5,7 @@
   const TYPE_COLOR = { '晶圓廠': 'var(--s1)', '先進封裝': 'var(--s3)', '公司相關': 'var(--s2)' };
   const TYPE_ORDER = ['晶圓廠', '先進封裝', '公司相關'];
   const REL_ORDER = { '直接競爭': 0, '高': 1, '中': 2, '低': 3 };
-  const NEWS_CATS = ['台積電', '供應鏈', '公司'];
+  const NEWS_CATS = ['台積電', 'CPO', '供應鏈', '公司'];
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
