@@ -1,0 +1,42 @@
+{
+  "issue": 11,
+  "date": "2026-12-07",
+  "headline": "台積電被報導已建好玻璃基板試產線、約一年後成熟，CoPoS 最快 2028 年較大規模量產；CPO 方面台積電 COUPE 已開始生產，英特爾第三代 CPO 要在玻璃載板內做多層光波導，蘋果也在組建自有矽光團隊。",
+  "items": [
+    { "date": "2026-12-07", "category": "台積電", "title": "谷歌要求台積電開發類 EMIB 技術", "url": "https://www.ctee.com.tw/news/20261207700055-439901",
+      "summary": "谷歌考量成本尋求導入英特爾封裝，同時要求台積電開發類 EMIB，傳與景碩合作，2028～2029 年浮現；聯發科專利提出在有機載板內嵌 EMIB 矽橋、上置 CoWoS-L 中介層，第二代 AI ASIC 預計 2028 年首季量產。" },
+    { "date": "2026-12-06", "category": "台積電", "title": "台積電玻璃基板試產線已建置，CoPoS 最快 2028 年", "url": "https://news.nextapple.com/finance/20261206/5BFFEEA7A584A61FCAB3B0ACA34B6629",
+      "summary": "CoWoS 已量產 5.5 倍光罩、良率逾 98%；2028 年量產 14 倍光罩、整合 20 顆 HBM，2029 年 24 顆；SoW-X 2029 年就緒；CoPoS 距大量產 2～3 年；玻璃基板試產線已建、約一年後逐步成熟。" },
+    { "date": "2026-12-06", "category": "台積電", "title": "台積電 12 月 10 日除息", "url": "https://udn.com/news/story/7252/9922614",
+      "summary": "季配息約 7 元，2027 年 1 月 7 日發放；12 月 4 日收 2,260 元、跌 55 元；歷來 29 次除息皆填息。" },
+    { "date": "2026-12-05", "category": "台積電", "title": "台積電海內外進入新一輪擴張", "url": "https://www.ctee.com.tw/news/20261205700050-439901",
+      "summary": "未來數年台灣建 13 座先進製程與先進封裝廠、海外 5～6 座；南科追加兩座 3 奈米廠；中科 A14 目標 2028 年量產；德州 226 億美元投資案 12 月 10 日公聽會。" },
+    { "date": "2026-12-06", "category": "CPO", "title": "蘋果招募矽光子團隊，鴻海 CPO 交換器今年出貨 1 萬台", "url": "https://www.worldjournal.com/wj/story/121208/9924160",
+      "summary": "蘋果招募矽光子、光學 I/O、先進光學封裝人才，CPO 與 2.5D／3D NPO 列核心項目，用於接替首代 Baltra 晶片；鴻海稱今年 CPO 交換器出貨 1 萬台、明年數倍成長，工業富聯占輝達 CPO 交換器約 65～70% 價值量。" },
+    { "date": "2026-12-06", "category": "CPO", "title": "台積電 COUPE 開始生產；英特爾三代 CPO 藍圖", "url": "https://news.nextapple.com/finance/20261206/5BFFEEA7A584A61FCAB3B0ACA34B6629",
+      "summary": "COUPE 已開始生產，分光柵耦合與邊緣耦合兩條路線；英特爾第一代 2D 光子積體電路、第二代 2028 年完成開發、第三代在玻璃載板內做多層光波導實現全對全光互連（研發中）。" },
+    { "date": "2026-12-02", "category": "CPO", "title": "CPO 進入量產，台廠零組件 2027～2028 年放量", "url": "https://news.tvbs.com.tw/tech/4059712",
+      "summary": "輝達 CPO 交換器能效為可插拔 5 倍；Lambda 首個部署連接逾 1 萬顆 GPU；旺矽已交 3 家客戶 CPO 驗證測試系統，2027 上半年望拿量產訂單；大立光投入 5 億元做光纖陣列（FAU）；光焱 10 億元高雄建廠；億光計畫供應外接雷射模組。" },
+    { "date": "2026-12-04", "category": "供應鏈", "title": "MATCH Act 等三案將附進美國國防法案", "url": "https://news.bloombergtax.com/tech-and-telecom-law/congress-moves-closer-to-adopting-tougher-china-ai-chip-curbs",
+      "summary": "參院銀行委員會主席同意，AI Overwatch Act、Chip Security Act、MATCH Act 將附進定案的國防法案，限制輝達晶片與 ASML 設備對中銷售，待國會表決。" },
+    { "date": "2026-12-06", "category": "供應鏈", "title": "英特爾 9 倍光罩封裝試產", "url": "https://news.nextapple.com/finance/20261206/5BFFEEA7A584A61FCAB3B0ACA34B6629",
+      "summary": "120×120mm、逾 20 個 EMIB-T 矽橋已試產；研發 240×240mm 四分之一面板級封裝；檳城 PG18 廠 2027 年 1 月開幕、2027～2028 年投入約 27 億美元設備。" },
+    { "date": "2026-12-07", "category": "供應鏈", "title": "德揚擴產，CoPoS 清洗明年起步", "url": "https://www.ctee.com.tw/news/20261207700183-430502",
+      "summary": "零件清洗廠擬購台南科技工業區廠房作第五基地，2027 年營收看增兩成以上；CoPoS 清洗服務最快明年第一季末少量。" }
+  ],
+  "unverified": [
+    "台積電玻璃基板試產線的地點、夥伴與材料規格未公布。",
+    "台積電與景碩合作開發類 EMIB 技術僅為傳聞。"
+  ],
+  "implications": [
+    { "title": "2027 年是玻璃基板驗證窗口", "body": "台積電玻璃基板試產線約一年後成熟、CoPoS 最快 2028 年量產，想進入供應鏈的玻璃與面板級封裝業者，2027 年內需完成材料與製程驗證（推論）。" },
+    { "title": "玻璃光波導成為 CPO 新方向", "body": "英特爾第三代 CPO 要在玻璃載板內做多層光波導，大立光也切入 FAU，具大尺寸玻璃與黃光製程能力的廠商，可鎖定 2028 年後的玻璃光波導與載板加工（推論）。" }
+  ],
+  "next": [
+    "12 月 10 日台積電 11 月營收、除息；德州投資案公聽會",
+    "國防法案（含 MATCH Act）國會表決時程",
+    "三星光引擎 12 月 14 日 IEDM 發表細節",
+    "台積電玻璃基板試產線夥伴與規格",
+    "旺矽 CPO 量產測試設備訂單；大立光 FAU 出貨"
+  ]
+}
