@@ -1,0 +1,89 @@
+{
+  "issue": 12,
+  "date": "2026-12-08",
+  "headline": "輝達延遲交季報並重查台灣受管制產品出貨，12 月 7 日台股重挫 2,077 點、台積電跌 5.31% 收 2,140 元；台積電德州 226 億美元 2 奈米廠舉行地方公聽會；CPO 方面鴻海集團廣宇的微型多光纖連接器明年首季出貨。",
+  "items": [
+    {
+      "date": "2026-12-07",
+      "category": "台積電",
+      "title": "台股大跌 2,077 點，台積電收 2,140 元",
+      "url": "https://udn.com/news/story/7251/9924916",
+      "summary": "加權指數跌 5.07% 收 38,886 點；台積電跌 120 元（5.31%），ADR 同日跌 5.22% 至 339.7 美元；主因輝達延遲季報、重查台灣出貨。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "台積電",
+      "title": "德州 College Station 新廠公聽會",
+      "url": "https://wisevoter.com/world/us/tx/college-station/2026/12/07/tsmc-college-station-town-hall",
+      "summary": "單一晶圓廠投資 226 億美元，生產 2 奈米或更先進邏輯晶片；州申請文件寫至少 2,099 個直接職缺、平均年薪 13.3 萬美元；廠址仍在評估。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "台積電",
+      "title": "獲准赴日投資 18.8 億美元，與 Sony 合資",
+      "url": "https://www.cna.com.tw/news/afe/202612040198.aspx",
+      "summary": "經濟部投審會核准約 2,820 億日圓，在熊本縣合志市與 Sony 合資做影像感測器，Sony 為控制股東，預計 2029 年量產手機影像感測器。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "CPO",
+      "title": "廣宇微型多光纖連接器明年首季出貨",
+      "url": "https://udn.com/news/story/7240/9923978",
+      "summary": "鴻海集團線束廠廣宇協助蘋果發展光通訊，MMC 連接器預計 2027 年第一季出貨，下一步做擴束光學（EBO），目標成為全球第三家量產者；未給營收數字。"
+    },
+    {
+      "date": "2026-11-30",
+      "category": "CPO",
+      "title": "科林研發與新加坡 A*STAR 合作矽光子製程",
+      "url": "https://compoundsemiconductor.net/article/125982/Lam_Research_and_A*STAR_partner_on_photonics_RandD",
+      "summary": "研究低損耗波導、調變器與雷射的新材料與製程，以 IME 的 300mm 試產線為基地，目標推進到大量生產。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "供應鏈",
+      "title": "輝達延遲 10-Q，重查台灣受管制產品出貨",
+      "url": "https://news.cnyes.com/news/id/6681280",
+      "summary": "輝達揭露財報內控有重大缺失，董事會獨立調查仍在進行，將重新評估台灣部分受管制產品出貨是否合規；未說明產品、客戶或金額。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "供應鏈",
+      "title": "TrendForce 下修 2027 年 AI 伺服器成長",
+      "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
+      "summary": "2027 年 AI 伺服器出貨成長由 36% 降到近 30%，2028 年約 10%；九大雲端業者 2027 年資本支出約 1.46 兆美元。原因包括出口管制、資料中心可能延後、GPU 與載板短缺。"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "供應鏈",
+      "title": "魏哲家公開點名設備商交貨不足",
+      "url": "https://www.inside.com.tw/article/43108-tsmc-arizona-fifth-fab-groundbreaking-wei-no-more-wafers-equipment-suppliers-265-billion",
+      "summary": "在亞利桑那第五座廠動土典禮上點名 ASML、應用材料、科林研發，稱設備交貨跟不上是晶圓不夠的原因。"
+    }
+  ],
+  "unverified": [
+    "輝達重查的台灣出貨涉及哪些產品、客戶與金額，尚未公布。",
+    "德州公聽會的結果與廠址尚未有報導。"
+  ],
+  "implications": [
+    {
+      "title": "短期需求雜音不改玻璃基板時程",
+      "body": "輝達出貨審查與 AI 伺服器下修會讓客戶驗證預算更保守，但台積電 CoPoS 量產仍看 2028 年，玻璃基板與面板級封裝的驗證窗口仍在 2027 年（推論）。"
+    },
+    {
+      "title": "設備荒讓現成產線更有價值",
+      "body": "台積電公開說設備交不及，已有大尺寸曝光、濕製程與檢測設備的面板廠，若能轉作面板級封裝或玻璃加工，交期是賣點（推論）。"
+    },
+    {
+      "title": "CPO 光纖連接端已有人卡位",
+      "body": "廣宇做 MMC 與 EBO、大立光做 FAU；新進者較適合鎖定玻璃光波導與精密光學對位，並找設備商或研究機構共建製程（推論）。"
+    }
+  ],
+  "next": [
+    "12 月 10 日台積電 11 月營收、除息填息",
+    "德州公聽會後續與州政府審查",
+    "輝達補交季報時間與台灣出貨調查結果",
+    "三星光引擎 12 月 14 日 IEDM 發表細節",
+    "國防法案（含 MATCH Act）表決時程",
+    "台積電玻璃基板試產線夥伴與規格"
+  ]
+}
