@@ -1,0 +1,97 @@
+{
+  "issue": 13,
+  "date": "2026-12-09",
+  "headline": "行政院在立法院重申海外 N-2 原則、台灣明年下半年進入 1.4 奈米，回應川普「亞利桑那做 1.4 奈米」的說法；MATCH Act 可能來不及附進國防法案而延到 2027 年；CPO 方面 AGC 在 SEMICON Japan 展出 TGV 玻璃核心基板與玻璃光波導，Scintil 與 SemiNex 合作 200mW 整合雷射。",
+  "items": [
+    {
+      "date": "2026-12-08",
+      "category": "台積電",
+      "title": "行政院：N-2 不變，台灣明年下半年進入 1.4 奈米",
+      "url": "https://www.ctee.com.tw/news/20261208700994-430101",
+      "summary": "國科會主委吳誠文在立法院表示 2027 年下半年在台灣開始 1.4 奈米，亞利桑那二廠預計 2027 年第三季進入 3 奈米，仍領先兩代；N-2 沒有法源，是政府與台積電的共識。台積電未就 P5 公布 A14 時程。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "台積電",
+      "title": "台積電跌 10 元收 2,130 元，大盤反彈 90 點",
+      "url": "https://www.cna.com.tw/news/afe/202612080127.aspx",
+      "summary": "加權指數收 38,976.81 點、成交值 6,077 億元；前一交易日 ADR 跌 4.91% 收 340.80 美元，距 10 月高點約低 30%。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "CPO",
+      "title": "AGC 在 SEMICON Japan 展出 TGV 玻璃核心基板與 CPO 光學件",
+      "url": "https://www.marketscreener.com/news/agc-semicon-japan-2026-ce7851d9d881fe27",
+      "summary": "12 月 9–11 日東京展出 TGV 玻璃核心基板、封裝用玻璃載板，以及 CPO 用聚合物光波導、玻璃光波導、微透鏡陣列；未公布尺寸與規格。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "CPO",
+      "title": "Scintil 與 SemiNex 合作高功率整合雷射",
+      "url": "https://www.globenewswire.com/news-release/2026/12/08/3417344/0/en/scintil-photonics-and-seminex-collaborate-on-high-power-integrated-lasers-for-dwdm-optical-compute-interconnects.html",
+      "summary": "III-V 磊晶片整合到 Scintil SHIP 矽光平台，原型每顆雷射 200 mW、目標 2027 年；SHIP 已在 Tower 矽光產線驗證並放量，產品為 DWDM 多波長光源。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "CPO",
+      "title": "矽格深化光引擎測試，11 月營收年增 24%",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4e234348-a7f5-42e4-9765-dfb865a3e88a",
+      "summary": "11 月營收 21.61 億元、連五月新高，前 11 月 216.07 億元年增 21.5%；深化 EIC、PIC 與光引擎測試，與國際客戶做量產準備。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "供應鏈",
+      "title": "MATCH Act 可能延到 2027 年",
+      "url": "https://ioplus.nl/en/posts/us-law-affecting-asml-may-be-postponed-until-2027",
+      "summary": "參議員 Gallego 說該案可能不會放進國防法案、需先修正；荷蘭外貿部長本週赴華府遊說。中國客戶約占 ASML 淨營收五分之一。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "供應鏈",
+      "title": "ASML 一個月跌 12%，1 月 27 日財測是關鍵",
+      "url": "https://theinference.org/article/asml-fell-12-in-a-month-as-tsmc-s-ceo-said-the-shortage-is-slow-tool-deliveries-and-jan-27-settles-it",
+      "summary": "12 月 5 日收 1,221.40 歐元（10 月初約 1,650 歐元），應材跌 13%、科林跌 11%；ASML 曾說 2027、2028 年供給無法完全滿足需求。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "供應鏈",
+      "title": "日月光：2026 年先進封測營收逾 40 億美元",
+      "url": "https://www.mirrormedia.mg/story/20261208fin004",
+      "summary": "AI／HPC 先進封裝與高階測試營收年增逾 1.5 倍，明年目標再倍增，封測毛利率 30% 成新底線；FOPLP 列為未來 3–5 年關鍵技術。"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "供應鏈",
+      "title": "經濟部研議擴大高階晶片出口管制",
+      "url": "https://news.cnyes.com/news/id/6682116",
+      "summary": "回應輝達出貨審查報導，經濟部表示正研議擴大高階晶片等高科技貨品出口管制配套，並與美方查辦違規轉運，數案已進司法調查；未給實施時間。"
+    }
+  ],
+  "unverified": [
+    "川普稱亞利桑那 P5 將做 1.4 奈米，台積電未證實。",
+    "MATCH Act 是否延到 2027 年尚未確定。"
+  ],
+  "implications": [
+    {
+      "title": "玻璃材料商往加工端延伸",
+      "body": "AGC 把 TGV 玻璃核心、玻璃載板與 CPO 光波導放在同一攤位，新進者的差異點應放在大尺寸面板級 TGV／RDL 加工與光電對位，而不是玻璃材料本身（推論）。"
+    },
+    {
+      "title": "光引擎測試與光源整合是新瓶頸",
+      "body": "封測廠開始做光引擎量產測試、雷射廠把高功率雷射整合進矽光平台；具光學檢測與微型光源經驗的廠商，可先與封測廠合作驗證（推論）。"
+    },
+    {
+      "title": "先進製程與封裝需求留在台灣",
+      "body": "N-2 原則下 1.4 奈米 2027 年下半年先在台灣量產，先進封裝需求仍集中台灣，中科一帶的玻璃基板與面板級封裝產線最貼近客戶（推論）。"
+    }
+  ],
+  "next": [
+    "12 月 10 日台積電 11 月營收、除息填息",
+    "博通 12 月 9 日（美東）財報：AI 營收指引 217 億美元，留意 CPO 交換器說法",
+    "MATCH Act 是否放進國防法案",
+    "三星光引擎 12 月 14 日 IEDM 發表細節",
+    "SEMICON Japan（12 月 9–11 日）玻璃基板、CPO 發表",
+    "輝達補交季報時間、經濟部出口管制配套",
+    "台積電玻璃基板試產線夥伴與規格"
+  ]
+}
