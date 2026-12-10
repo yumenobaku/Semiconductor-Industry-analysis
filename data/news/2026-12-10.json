@@ -1,0 +1,89 @@
+{
+  "issue": 14,
+  "date": "2026-12-10",
+  "headline": "博通 AI 營收年增 245% 到 223 億美元，並把 2027 財年 AI 營收目標上調到 1,250 億美元，但直言晶圓、記憶體、載板全面吃緊；CPO 方面，GlobalFoundries 拿到美國商務部最高 3 億美元的矽光子／CPO 研發補助，上詮 11 月營收年增 71%；台積電今天除息 7 元。",
+  "items": [
+    {
+      "date": "2026-12-09",
+      "category": "台積電",
+      "title": "台積電 12 月 10 日除息 7 元",
+      "url": "https://www.knews.com.tw/news/8D2195BB7937F957BD3FBF37EE7B97EC",
+      "summary": "2026 年第二季股利每股約 7 元，1 月 7 日發放；除息使市值減少約 1,815 億元，影響加權指數約 55.5 點。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "台積電",
+      "title": "台積電跌 10 元收 2,120 元，台股跌 343 點",
+      "url": "https://www.ctwant.com/article/510684/",
+      "summary": "加權指數收 38,633.29 點、跌 0.88%，成交值降到 5,403 億元；市場觀望聯準會利率決策與輝達季報。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "台積電",
+      "title": "輝達補交季報：台灣出貨審查可能招致罰款",
+      "url": "https://bytewire.news/nvidia-warns-of-fines-potential-restatement-in-taiwan-chip-shipment-review/",
+      "summary": "輝達稱大額罰款「合理可能」，或須重編過去財報；台灣檢方起訴 8 人非法出口 130 台 B300 伺服器，74 台據稱流入中國。報導未點名台積電。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "CPO",
+      "title": "GlobalFoundries 獲美國商務部 3 億美元矽光子研發補助",
+      "url": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-us-department-commerce-finalize-300-million",
+      "summary": "CHIPS 研發辦公室分五年依里程碑撥款最高 3 億美元，成立光子技術中心；涵蓋矽光子、新光學材料、3D 混合鍵合，目標讓 NPO／CPO 在美國量產、能源效率提高到現行 5 倍。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "CPO",
+      "title": "上詮 11 月營收年增 71%",
+      "url": "https://tw.stock.yahoo.com/news/%E4%B8%8A%E8%A9%AE-115%E5%B9%B411%E6%9C%88%E7%87%9F%E6%94%B62-14%E5%84%84-%E5%B9%B4%E5%A2%9E70-95-082900516.html",
+      "summary": "11 月營收 2.14 億元、年增 70.95%，前 11 月 18.54 億元僅年增 5.28%，光纖陣列（FAU）需求集中在近幾個月放量。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "供應鏈",
+      "title": "博通：AI 營收 223 億美元，2027 財年目標上調到 1,250 億",
+      "url": "https://www.stocktitan.net/news/AVGO/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-lwpc49w5bb65.html",
+      "summary": "第四季營收 354 億美元、年增 97%；下季指引 387 億美元、AI 營收 260 億美元。法說稱晶圓、記憶體、載板都非常吃緊，將預付 2027–2028 年料款；Tomahawk 6 已大量出貨，Tomahawk 7（200T）明年底推出，未給 CPO 出貨數字。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "供應鏈",
+      "title": "日月光投控 11 月營收 950 億元，連 5 月新高",
+      "url": "https://www.chinatimes.com/realtimenews/20261209004866-260410",
+      "summary": "月增 7.2%、年增 61.6%，首度破 900 億元；前 11 月 7,925 億元、年增 35%。線上失效分析把檢測前置時間從約 100 分鐘縮到 1 秒內，將延伸到覆晶與 FOCoS。"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "供應鏈",
+      "title": "荷蘭外貿部長赴華府遊說 MATCH Act",
+      "url": "https://www.dutchnews.nl/2026/12/trade-minister-sjoerdsma-to-fly-to-us-to-lobby-against-match-act/",
+      "summary": "Sjoerdsma 在華府停留兩天會見官員與議員，稱荷蘭「無法接受這項法律生效」；國會預計本月稍晚表決，會談結果尚未見報。"
+    }
+  ],
+  "unverified": [
+    "MATCH Act 表決時程與荷蘭遊說結果尚未確定。"
+  ],
+  "implications": [
+    {
+      "title": "CPO：美國用補助把光子封裝留在本土",
+      "body": "美系客戶未來會優先找在地夥伴；台灣廠商較有機會的是大面積玻璃光波導、Micro LED 短距光源與光學耦合這些美國量產中心不做的環節（推論）。"
+    },
+    {
+      "title": "載板吃緊延續到 2028 年",
+      "body": "博通點名載板是瓶頸並要預付料款，玻璃核心基板與 TGV 新產能若能在 2027 年拿出可靠度數據，議價空間會比今年大（推論）。"
+    },
+    {
+      "title": "光纖對位需求開始反映在營收",
+      "body": "FAU 廠商月營收年增七成、全年卻僅增 5%，顯示放量剛開始；精密對位與光學耦合能力可考慮以光波導加對位模組的形式切入（推論）。"
+    }
+  ],
+  "next": [
+    "台積電 11 月營收（12 月 10 日下午公布）與填息",
+    "MATCH Act 國會表決時程、荷蘭外貿部長會談結果",
+    "三星光引擎 12 月 14 日 IEDM 發表細節",
+    "SEMICON Japan（至 12 月 11 日）玻璃基板、CPO 發表",
+    "輝達台灣出貨審查：罰款金額、是否重編財報",
+    "台積電玻璃基板試產線夥伴與規格",
+    "GlobalFoundries 光子技術中心地點與合作夥伴"
+  ]
+}
