@@ -1,0 +1,113 @@
+{
+  "issue": 15,
+  "date": "2026-12-11",
+  "headline": "台積電 11 月營收 5,619 億元、年增 63.5%，但伯恩斯坦估第四季進度落後財測中值；聯準會升息加上 AI 融資疑慮，台積電 ADR 跌 5%、應材跌約 8%。CPO 方面，輝達估每 GW AI 工廠改用 CPO 可多帶來 20 億美元營收，台灣光通訊廠 11 月營收普遍年增四成到一倍。",
+  "items": [
+    {
+      "date": "2026-12-11",
+      "category": "台積電",
+      "title": "伯恩斯坦：第四季營收進度落後財測中值",
+      "url": "https://udn.com/news/story/6811/9933523",
+      "summary": "10–11 月合計 1.149 兆元，約達美元財測中值 66%，2022–2025 年同期為 69%、71%、68%、68%；原因是暫停對中國客戶出貨 16 奈米以下晶片，影響可能延到 2027 年第一季。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "台積電",
+      "title": "ADR 跌 5%，台指期夜盤跌 1,273 點",
+      "url": "https://udn.com/news/story/6811/9933511",
+      "summary": "ADR 收 324.36 美元，對台股溢價縮到約 1.6%；費半跌 4.7%，台指期夜盤跌 3.3% 到 37,695 點；聯準會升息一碼到 4%–4.25%，並暗示明年再升兩次。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "台積電",
+      "title": "11 月營收 5,619 億元，歷年同期新高",
+      "url": "https://www.cna.com.tw/news/afe/202612100136.aspx",
+      "summary": "月減 4.3%、年增 63.5%；前 11 月 5.0475 兆元、年增 45.3%；第四季財測 523–543 億美元，12 月需約 5,461 億元才達中值。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "CPO",
+      "title": "光聖 11 月營收年增 101%",
+      "url": "https://news.cnyes.com/news/id/6688510",
+      "summary": "16.27 億元、月減 11.46%；前 11 月 147.70 億元、年增 58.08%。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "CPO",
+      "title": "輝達：CPO 每 GW AI 工廠多 20 億美元營收",
+      "url": "https://theinference.org/article/nvidia-s-networking-chief-says-a-gigawatt-ai-factory-would-pay-2-billion-more-for-co-packaged-optics",
+      "summary": "網通資深副總 Gilad Shainer 在 GTC 華盛頓估每台 CPO 交換器三年約多 10 萬美元營收；Lambda 逾 1 萬顆 Blackwell Ultra 用 CPO，延遲低約 10%、光學件溫度低 15°C；日月光主管估多供應商 CPO 市場還要 12–24 個月。"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "CPO",
+      "title": "華星光 11 月營收年增 38%",
+      "url": "https://news.cnyes.com/news/id/6686393",
+      "summary": "5.72 億元、月增 2.43%；前 11 月 52.43 億元、年增 32.26%。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "CPO",
+      "title": "波若威 11 月營收年增 46%",
+      "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E6%B3%A2%E8%8B%A5%E5%A8%81-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B63-11%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E45-101301168.html",
+      "summary": "3.11 億元；前 11 月 24.24 億元、年增 21.05%。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "供應鏈",
+      "title": "應材跌約 8%，一個月跌 19%",
+      "url": "https://247wallst.com/investing/2026/12/10/applied-materials-tumbles-8-as-a-broad-tech-selloff-deepens-leaving-the-chip-equipment-maker-down-19-in-a-month/",
+      "summary": "股價約 300 美元，科林研發跌 7.2%；原因是聯準會 12 比 0 升息、CPI 顯示通膨壓力，以及 AI 資料中心融資疑慮。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "供應鏈",
+      "title": "荷蘭外貿部長：MATCH Act 通過機率逾 90%",
+      "url": "https://nltimes.nl/2026/12/10/dutch-min-expects-attempts-us-stop-asml-restrictions-will-futile",
+      "summary": "Sjoerdsma 結束華府遊說，認為難以阻止法案；摩根大通估法案會讓 ASML 2028 年營收少約 10%。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "供應鏈",
+      "title": "日月光今年三度上調資本支出到 115 億美元",
+      "url": "https://www.mirrormedia.mg/story/20261210-180fin-140620",
+      "summary": "台灣 22 個擴廠案同步進行，今年購置不動產 692.49 億元，先建無塵室與廠務等設備進場。"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "供應鏈",
+      "title": "DNP 投資 430 億日圓建 TGV 玻璃核心基板量產線",
+      "url": "https://www.global.dnp/en/news/detail/2026/12/03/",
+      "summary": "埼玉久喜廠、樓板約 1 萬平方米，2028 年投產、2030 財年量產，2032 財年營收目標 300 億日圓。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "公司",
+      "title": "公司 11 月營收年減近一成",
+      "url": "https://www.ctee.com.tw/news/20261210701737-430201",
+      "summary": "營收月增 4.47%、年減 9.68%，前 11 月年減 2.70%；面板第四季旺季不旺，營收動能預估要到 2027 年第二季；群創玻璃核心基板 2028 年前難有顯著貢獻。"
+    }
+  ],
+  "unverified": [
+    "伯恩斯坦的第四季落後估算為分析師推算，非公司說法。",
+    "MATCH Act 表決日期仍未確定。"
+  ],
+  "implications": [
+    {
+      "title": "CPO 第二供應來源的窗口在 2027–2028 年",
+      "body": "輝達已把 CPO 算成每 GW 20 億美元的增量，封測廠估多供應商市場還要 12–24 個月；短距光源、玻璃光波導若在 2027 年完成客戶驗證，正好趕上這個窗口（推論）。"
+    },
+    {
+      "title": "玻璃核心基板對手時程落在 2028–2030 年",
+      "body": "DNP 2030 財年量產、群創 2028 年前難有貢獻；能在 2027 年拿出 TGV／RDL 可靠度數據的廠商，較有機會成為早期客戶的驗證對象（推論）。"
+    }
+  ],
+  "next": [
+    "台積電第四季能否達財測中值、美股科技股回檔是否延續",
+    "MATCH Act 國會表決時程",
+    "三星光引擎 12 月 14 日 IEDM 發表細節",
+    "輝達台灣出貨審查罰款金額",
+    "台積電玻璃基板試產線夥伴與規格",
+    "GlobalFoundries 光子技術中心地點與合作夥伴"
+  ]
+}
