@@ -1,0 +1,106 @@
+{
+  "issue": 16,
+  "date": "2026-12-12",
+  "headline": "台股 12 月 11 日重挫 2,065 點、台積電跌 100 元收 2,010 元，外資連六日賣超 1,711 億元；美國眾議院 197 比 224 否決國防授權法程序表決，MATCH Act 暫時卡關。CPO 方面，德國創浦展示把玻璃切割、焊接、拋光整合的光纖對位雷射製程，瞄準次微米精度。",
+  "items": [
+    {
+      "date": "2026-12-11",
+      "category": "台積電",
+      "title": "台股重挫 2,065 點，台積電收 2,010 元",
+      "url": "https://life.tw/article/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2065%E9%BB%9E%E5%A4%B1%E5%AE%88%E4%B8%89%E8%90%AC%E4%B8%83-%E5%A4%96%E8%B3%87%E9%80%A3%E5%85%AD%E8%B3%A3%E9%80%BE1710%E5%84%84-3260448",
+      "summary": "加權指數收 36,814 點、跌 5.31%；台積電跌 4.74%；外資當日賣超 501.87 億元、連六日 1,710.87 億元；原因是聯準會升息、美國 11 月 CPI 3.7%、AI 雲端客戶融資疑慮。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "台積電",
+      "title": "德州 College Station 學區通過再投資區與 JETI 減稅",
+      "url": "https://wtaw.com/college-stations-city-council-also-has-tsmc-news/",
+      "summary": "學區董事會兩案皆 6 比 0 通過；州長須在 12 月 24 日前回覆；台積電希望 12 月 31 日前動土，以取得 CHIPS 法 35% 投資抵減。"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "台積電",
+      "title": "張忠謀：核心營運留在台灣",
+      "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/11/2003869242",
+      "summary": "在哈佛商業評論 IdeaCast 訪談重申「全球化已死」，台灣電力有限但核心營運會留在台灣；認為 AI 不是泡沫。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "CPO",
+      "title": "創浦展示 CPO 光纖對位雷射製程",
+      "url": "https://www.storm.mg/article/11189935",
+      "summary": "SEMICON Japan 展出玻璃切割、修整、焊接、拋光整合的自動化流程；部分光纖連接需次微米精度；超短脈衝雷射免黏膠接合玻璃，CO₂ 雷射拋光使表面粗糙度降逾 90%；未提供良率與台廠驗證進度。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "CPO",
+      "title": "Lucidean 完成 4,400 萬美元 A 輪",
+      "url": "https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-5ac",
+      "summary": "Intel Capital 參與，累計募資逾 6,000 萬美元；鎖定 AI 資料中心每通道 400 Gb/s 光互連。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "CPO",
+      "title": "Havuja 募 300 萬歐元做光子晶粒測試",
+      "url": "https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-5ac",
+      "summary": "每顆光子晶粒測試成本最高約 20 美元，目標壓到 1 美元以下；已獲一家美國大型科技 OEM 選為測試夥伴。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "CPO",
+      "title": "Ciena 2027 財年營收指引 86 億美元",
+      "url": "https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-5ac",
+      "summary": "第四季營收 18 億美元、年增 33%，宣布最多 50 億美元庫藏股；HPE 稱部分網通零件交期 26–52 週。"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "供應鏈",
+      "title": "眾議院否決 NDAA 程序表決，MATCH Act 卡關",
+      "url": "https://chipdispatch.com/articles/house-vote-197-224-leaves-china-chip-curbs-stranded-in-ndaa",
+      "summary": "197 比 224 否決；併入 NDAA 的 MATCH Act、AI Overwatch、晶片安全法一起停擺；本屆國會 1 月 3 日結束，議員將在休會前再試。"
+    },
+    {
+      "date": "2026-12-11",
+      "category": "供應鏈",
+      "title": "矽品向愛德萬購入 17.83 億元測試設備",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=7d8cb9db-9b72-405f-bb46-96b0e12d4619",
+      "summary": "12 月 10–11 日分 3 批取得營業用機器設備。"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "供應鏈",
+      "title": "ASIC 多元化帶動委外封測",
+      "url": "https://www.ctee.com.tw/news/20261212700051-439901",
+      "summary": "日月光今年先進封測（LEAP）營收目標上修到 40 億美元、明年拚倍增；力成以扇出型面板級封裝（FOPLP）爭取 HPC 訂單；京元電、矽格吃 ASIC 驗證與測試需求。"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "供應鏈",
+      "title": "輝達海外改「只租不賣」",
+      "url": "https://udn.com/news/story/7240/9935351",
+      "summary": "據報導從 Vera Rubin 起，對美國以外雲端業者改租賃，L6 到 L10 整機櫃都直接與代工廠合作；代工廠美國產能更重要。"
+    }
+  ],
+  "unverified": [
+    "輝達「只租不賣」為媒體報導，輝達與代工廠尚未正式說明細節。",
+    "創浦未提供 CPO 製程的良率、光損與台廠驗證進度。"
+  ],
+  "implications": [
+    {
+      "title": "CPO：光纖對位的玻璃加工是可切入的環節",
+      "body": "創浦把玻璃切割、焊接、拋光做成一條雷射製程，說明 FAU 與玻璃光學件的瓶頸在玻璃精密加工與對位；具大尺寸玻璃加工經驗的廠商可與設備商合作試樣（推論）。"
+    },
+    {
+      "title": "面板級封裝的委外需求正在成形",
+      "body": "力成以 FOPLP 搶 HPC 訂單、日月光 LEAP 明年拚倍增，ASIC 多元化會把部分封裝推向面板級，玻璃載板與 RDL 面板製程有機會成為封測廠的供應夥伴（推論）。"
+    }
+  ],
+  "next": [
+    "三星光引擎 12 月 14 日 IEDM 發表細節",
+    "NDAA／MATCH Act 能否在國會休會前重新表決",
+    "德州州長 12 月 24 日前是否核准 JETI，台積電能否在年底前動土",
+    "台積電 12 月營收與第四季財測達成率（1 月上旬）",
+    "輝達「只租不賣」對台廠出貨與美國產能的影響",
+    "台積電玻璃基板試產線夥伴與規格"
+  ]
+}
